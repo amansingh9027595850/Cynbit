@@ -1,14 +1,21 @@
+import { AnimatePresence } from 'framer-motion';
 import { AlertTriangle, Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { BriefModal } from './components/BriefModal';
 import { CynbitShowcase } from './components/CynbitShowcase';
 import { EstimatePanel } from './components/EstimatePanel';
 import { Footer } from './components/Footer';
-import { Reveal } from './components/MotionPrimitives';
-import { Navbar, type ActiveView } from './components/Navbar';
+import { PageShell, Reveal } from './components/MotionPrimitives';
+import { Navbar } from './components/Navbar';
 import { ScopeBuilder } from './components/ScopeBuilder';
 import { TriageDashboard } from './components/TriageDashboard';
 import { api } from './lib/api';
+import { BitElevatePage } from './pages/BitElevatePage';
+import { BlogPage } from './pages/BlogPage';
+import { CareersPage } from './pages/CareersPage';
+import { ExpertisePage, ImpactPage, StoryPage, TeamPage } from './pages/CompanyPages';
+import { ContactPage } from './pages/ContactPage';
 import type {
   BlueprintRecord,
   CatalogResponse,
@@ -35,7 +42,9 @@ const DEFAULT_MODULES: Record<ServicePillarId, string[]> = {
 };
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ActiveView>('scoper');
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
   const [catalog, setCatalog] = useState<CatalogResponse | null>(null);
   const [scope, setScope] = useState<ScopeInput>(DEFAULT_SCOPE);
@@ -45,6 +54,10 @@ export default function App() {
   const [loadingBlueprints, setLoadingBlueprints] = useState(false);
   const [bootstrapError, setBootstrapError] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [location.pathname]);
 
   const loadBlueprints = useCallback(async () => {
     setLoadingBlueprints(true);
@@ -71,7 +84,7 @@ export default function App() {
         setBootstrapError(
           err instanceof Error
             ? err.message
-            : 'Unable to reach the Blueprint API server. Make sure the backend is running.',
+            : 'Unable to reach the API server. Make sure the backend & MongoDB are running.',
         );
       }
     })();
@@ -125,32 +138,61 @@ export default function App() {
     setScope((prev) => ({ ...prev, paceId }));
   };
 
-  const jumpToSection = (sectionId: string) => {
-    if (activeView !== 'scoper') {
-      setActiveView('scoper');
-    }
-    window.setTimeout(() => {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
+  const handlePickTrackAndGoToScope = (pillarId: ServicePillarId) => {
+    handleSelectPillar(pillarId);
+    navigate('/scope');
   };
 
-  const handlePickTrackAndScroll = (pillarId: ServicePillarId) => {
-    handleSelectPillar(pillarId);
-    jumpToSection('scope-builder');
-  };
+  const renderScopeSection = () =>
+    catalog && (
+      <section className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B555B]">
+                Interactive Feature Upgrade · Backed by MongoDB
+              </p>
+              <h1 className="mt-1.5 font-display text-[32px] font-bold tracking-[-0.025em] text-[#14191A] sm:text-[40px]">
+                Project Blueprint &amp;{' '}
+                <em className="font-serif italic font-semibold text-[#0B555B]">Scope Estimator</em>
+              </h1>
+              <p className="mt-1.5 max-w-2xl text-[15px] text-[#5C6669]">
+                Configure your requirements below for a live USD/INR estimate, sprint roadmap, and
+                matched Cynbit SaaS synergies—persisted directly to MongoDB Atlas.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_390px] lg:gap-8">
+          <ScopeBuilder
+            catalog={catalog}
+            scope={scope}
+            currency={currency}
+            onSelectPillar={handleSelectPillar}
+            onToggleModule={handleToggleModule}
+            onSelectTier={handleSelectTier}
+            onSelectPace={handleSelectPace}
+          />
+          <div>
+            <EstimatePanel
+              estimate={estimate}
+              loading={estimating}
+              currency={currency}
+              exchangeRate={catalog.exchangeRate}
+              onProceedToBrief={() => setModalOpen(true)}
+            />
+          </div>
+        </div>
+      </section>
+    );
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F4F6F6] text-[#14191A]">
       <Navbar
-        activeView={activeView}
-        onChangeView={(view) => {
-          setActiveView(view);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
         currency={currency}
         onChangeCurrency={setCurrency}
         blueprintCount={blueprints.length}
-        onJumpToSection={jumpToSection}
       />
 
       <main className="flex-1">
@@ -174,93 +216,76 @@ export default function App() {
         ) : !catalog ? (
           <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-[#5C6669]">
             <Loader2 className="h-6 w-6 animate-spin text-[#0B555B]" />
-            <p className="font-mono text-[13px]">Loading Cynbit Experience...</p>
+            <p className="font-mono text-[13px]">Loading Cynbit &amp; MongoDB...</p>
           </div>
-        ) : activeView === 'scoper' ? (
-          <>
-            <CynbitShowcase
-              onPickTrackAndScroll={handlePickTrackAndScroll}
-              onJumpToBuilder={() => jumpToSection('scope-builder')}
-            />
-
-            {/* Interactive Blueprint Scope Builder Section */}
-            <section
-              id="scope-builder"
-              className="mx-auto max-w-[1320px] scroll-mt-20 px-4 pt-14 pb-8 sm:px-6 lg:px-8 lg:pt-16"
-            >
-              <Reveal>
-                <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                  <div>
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B555B]">
-                      Interactive Feature Upgrade · Prototype
-                    </p>
-                    <h2 className="mt-1.5 font-display text-[28px] font-bold tracking-[-0.025em] text-[#14191A] sm:text-[34px]">
-                      Project Blueprint &amp; Scope Estimator
-                    </h2>
-                    <p className="mt-1.5 max-w-2xl text-[15px] text-[#5C6669]">
-                      Configure your requirements below to receive a live USD/INR estimate, sprint
-                      roadmap, and matched Cynbit SaaS synergies before booking a discovery call.
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-
-              <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_390px] lg:gap-8">
-                <ScopeBuilder
-                  catalog={catalog}
-                  scope={scope}
-                  currency={currency}
-                  onSelectPillar={handleSelectPillar}
-                  onToggleModule={handleToggleModule}
-                  onSelectTier={handleSelectTier}
-                  onSelectPace={handleSelectPace}
-                />
-                <div>
-                  <EstimatePanel
-                    estimate={estimate}
-                    loading={estimating}
-                    currency={currency}
-                    exchangeRate={catalog.exchangeRate}
-                    onProceedToBrief={() => setModalOpen(true)}
-                  />
-                </div>
-              </div>
-            </section>
-
-            {estimate && (
-              <BriefModal
-                open={modalOpen}
-                onClose={() => setModalOpen(false)}
-                industries={catalog.industries}
-                scope={scope}
-                estimate={estimate}
-                currency={currency}
-                onSubmitted={(record) => {
-                  setBlueprints((prev) => [record, ...prev]);
-                }}
-                onOpenTriage={() => {
-                  setActiveView('triage');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-              />
-            )}
-          </>
         ) : (
-          <TriageDashboard
-            blueprints={blueprints}
-            currency={currency}
-            exchangeRate={catalog.exchangeRate}
-            loading={loadingBlueprints}
-            onRefresh={loadBlueprints}
-            onUpdated={(updated) => {
-              setBlueprints((prev) => prev.map((bp) => (bp.id === updated.id ? updated : bp)));
-            }}
-            onDeleted={(id) => {
-              setBlueprints((prev) => prev.filter((bp) => bp.id !== id));
-            }}
-          />
+          <AnimatePresence mode="wait">
+            <Routes location={location} key={location.pathname}>
+              <Route
+                path="/"
+                element={
+                  <PageShell>
+                    <CynbitShowcase
+                      onPickTrackAndScroll={handlePickTrackAndGoToScope}
+                      onJumpToBuilder={() => navigate('/scope')}
+                    />
+                  </PageShell>
+                }
+              />
+              <Route path="/scope" element={<PageShell>{renderScopeSection()}</PageShell>} />
+              <Route
+                path="/triage"
+                element={
+                  <PageShell>
+                    <TriageDashboard
+                      blueprints={blueprints}
+                      currency={currency}
+                      exchangeRate={catalog.exchangeRate}
+                      loading={loadingBlueprints}
+                      onRefresh={loadBlueprints}
+                      onUpdated={(updated) => {
+                        setBlueprints((prev) =>
+                          prev.map((bp) => (bp.id === updated.id ? updated : bp)),
+                        );
+                      }}
+                      onDeleted={(id) => {
+                        setBlueprints((prev) => prev.filter((bp) => bp.id !== id));
+                      }}
+                    />
+                  </PageShell>
+                }
+              />
+              <Route path="/story" element={<StoryPage />} />
+              <Route path="/team" element={<TeamPage />} />
+              <Route path="/careers" element={<CareersPage />} />
+              <Route path="/impact" element={<ImpactPage />} />
+              <Route
+                path="/expertise"
+                element={<ExpertisePage onPickTrack={handlePickTrackAndGoToScope} />}
+              />
+              <Route path="/bitelevate" element={<BitElevatePage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </AnimatePresence>
         )}
       </main>
+
+      {estimate && catalog && (
+        <BriefModal
+          open={modalOpen}
+          onClose={() => setModalOpen(false)}
+          industries={catalog.industries}
+          scope={scope}
+          estimate={estimate}
+          currency={currency}
+          onSubmitted={(record) => {
+            setBlueprints((prev) => [record, ...prev]);
+          }}
+          onOpenTriage={() => navigate('/triage')}
+        />
+      )}
 
       <Footer />
     </div>

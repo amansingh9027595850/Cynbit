@@ -1,0 +1,763 @@
+[
+  {
+    "id": "CYN-2026-1042",
+    "createdAt": "2026-12-28T09:15:00.000Z",
+    "status": "Qualified",
+    "currencyPreference": "USD",
+    "lead": {
+      "fullName": "Ananya Verma",
+      "email": "ananya@kinetixops.io",
+      "company": "Kinetix Ops",
+      "industry": "SaaS & Technology",
+      "message": "Looking to replace manual L1 support triage with a grounded RAG agent connected to Slack and HubSpot."
+    },
+    "scope": {
+      "pillarId": "ai-agents",
+      "moduleIds": [
+        "llm-rag",
+        "multi-agent",
+        "crm-integrations",
+        "admin-analytics"
+      ],
+      "tierId": "growth",
+      "paceId": "accelerated"
+    },
+    "internalNote": "Strong technical fit. Schedule architecture discovery with Dhawan.",
+    "updatedAt": "2026-12-28T09:15:00.000Z",
+    "estimate": {
+      "pillar": {
+        "id": "ai-agents",
+        "name": "Autonomous AI Agents & Automation",
+        "shortName": "AI Agents"
+      },
+      "tier": {
+        "id": "growth",
+        "name": "Growth Scale"
+      },
+      "pace": {
+        "id": "accelerated",
+        "name": "Accelerated Sprint"
+      },
+      "selectedModules": [
+        {
+          "id": "llm-rag",
+          "label": "Custom RAG Knowledge Pipeline",
+          "costUSD": 2200,
+          "effortWeeks": 2
+        },
+        {
+          "id": "multi-agent",
+          "label": "Multi-Agent Workflow Orchestrator",
+          "costUSD": 2600,
+          "effortWeeks": 2.5
+        },
+        {
+          "id": "crm-integrations",
+          "label": "CRM & Third-Party Integrations",
+          "costUSD": 1500,
+          "effortWeeks": 1.2
+        },
+        {
+          "id": "admin-analytics",
+          "label": "Admin Console & Live Analytics",
+          "costUSD": 1600,
+          "effortWeeks": 1.5
+        }
+      ],
+      "lineItems": [
+        {
+          "id": "base-ai-agents",
+          "label": "AI Agents Foundation Architecture",
+          "costUSD": 4200,
+          "effortWeeks": 4,
+          "kind": "base"
+        },
+        {
+          "id": "llm-rag",
+          "label": "Custom RAG Knowledge Pipeline",
+          "costUSD": 2200,
+          "effortWeeks": 2,
+          "kind": "module"
+        },
+        {
+          "id": "multi-agent",
+          "label": "Multi-Agent Workflow Orchestrator",
+          "costUSD": 2600,
+          "effortWeeks": 2.5,
+          "kind": "module"
+        },
+        {
+          "id": "crm-integrations",
+          "label": "CRM & Third-Party Integrations",
+          "costUSD": 1500,
+          "effortWeeks": 1.2,
+          "kind": "module"
+        },
+        {
+          "id": "admin-analytics",
+          "label": "Admin Console & Live Analytics",
+          "costUSD": 1600,
+          "effortWeeks": 1.5,
+          "kind": "module"
+        },
+        {
+          "id": "tier-growth",
+          "label": "Growth Scale Hardening (1.38x)",
+          "costUSD": 4598,
+          "effortWeeks": 2.6,
+          "kind": "tier-adjustment"
+        },
+        {
+          "id": "pace-accelerated",
+          "label": "Accelerated Sprint Allocation (+22%)",
+          "costUSD": 3674,
+          "effortWeeks": 0,
+          "kind": "pace-adjustment"
+        }
+      ],
+      "minCostUSD": 18400,
+      "maxCostUSD": 23500,
+      "targetCostUSD": 20400,
+      "minCostINR": 1550000,
+      "maxCostINR": 1970000,
+      "targetCostINR": 1710000,
+      "estimatedWeeks": 10,
+      "recommendedTeamSize": 4,
+      "recommendedStack": [
+        "Python",
+        "FastAPI",
+        "OpenAI / Gemini API",
+        "LangGraph",
+        "PostgreSQL + pgvector",
+        "pgvector",
+        "Embeddings API",
+        "Hybrid Search",
+        "Queue Workers",
+        "Webhook Triggers",
+        "REST / GraphQL",
+        "Rate Limiter",
+        "Retry Queue",
+        "REST API",
+        "Recharts / Telemetry",
+        "Role Views"
+      ],
+      "roadmap": [
+        {
+          "phase": "Phase 01",
+          "title": "Discovery & Architecture",
+          "weeks": "Weeks 1–2",
+          "deliverables": [
+            "System architecture RFC",
+            "Data & API schema",
+            "UI wireframes & milestone plan"
+          ]
+        },
+        {
+          "phase": "Phase 02",
+          "title": "Core Engineering Sprint",
+          "weeks": "Weeks 3–7",
+          "deliverables": [
+            "AI Agents foundation build",
+            "4 scoped feature module(s)",
+            "Iterative staging previews"
+          ]
+        },
+        {
+          "phase": "Phase 03",
+          "title": "Integration & Hardening",
+          "weeks": "Weeks 8–9",
+          "deliverables": [
+            "End-to-end QA & edge cases",
+            "Security & performance tuning",
+            "Observability & logging"
+          ]
+        },
+        {
+          "phase": "Phase 04",
+          "title": "Launch & Handover",
+          "weeks": "Week 10",
+          "deliverables": [
+            "Production deployment",
+            "Documentation & runbook",
+            "Post-launch stabilization"
+          ]
+        }
+      ],
+      "synergies": [
+        {
+          "product": "Cynbit Studio",
+          "reason": "Shares AI evaluation patterns and structured workflow UX.",
+          "benefit": "Proven prompt-engineering and user feedback loops."
+        }
+      ],
+      "confidenceLabel": "High"
+    },
+    "qualification": {
+      "score": 100,
+      "grade": "Hot",
+      "factors": [
+        "High-value scope ($12k+)",
+        "Well-defined feature modules",
+        "Accelerated timeline urgency",
+        "Company context provided",
+        "Work domain email",
+        "Detailed problem brief"
+      ]
+    }
+  },
+  {
+    "id": "CYN-2026-1041",
+    "createdAt": "2026-12-27T14:40:00.000Z",
+    "status": "Proposal Sent",
+    "currencyPreference": "INR",
+    "lead": {
+      "fullName": "Rohan Kulkarni",
+      "email": "rohan@jaipurstays.in",
+      "company": "JaipurStays Group",
+      "industry": "Real Estate & PropTech",
+      "message": "We manage 140+ co-living units and need automated tenant onboarding, rent reminders, and maintenance tracking."
+    },
+    "scope": {
+      "pillarId": "full-stack",
+      "moduleIds": [
+        "property-ops",
+        "payments-billing",
+        "auth-rbac",
+        "admin-analytics"
+      ],
+      "tierId": "growth",
+      "paceId": "standard"
+    },
+    "internalNote": "TenantEase synergy pitch sent with phased rollout quote.",
+    "updatedAt": "2026-12-27T14:40:00.000Z",
+    "estimate": {
+      "pillar": {
+        "id": "full-stack",
+        "name": "Full-Stack Web & SaaS Development",
+        "shortName": "Full-Stack App"
+      },
+      "tier": {
+        "id": "growth",
+        "name": "Growth Scale"
+      },
+      "pace": {
+        "id": "standard",
+        "name": "Standard Cadence"
+      },
+      "selectedModules": [
+        {
+          "id": "property-ops",
+          "label": "Tenant & Property Workflow Suite",
+          "costUSD": 1850,
+          "effortWeeks": 1.8
+        },
+        {
+          "id": "payments-billing",
+          "label": "Payments & Subscription Billing",
+          "costUSD": 1400,
+          "effortWeeks": 1.2
+        },
+        {
+          "id": "auth-rbac",
+          "label": "Auth, SSO & Role-Based Access",
+          "costUSD": 1100,
+          "effortWeeks": 1
+        },
+        {
+          "id": "admin-analytics",
+          "label": "Admin Console & Live Analytics",
+          "costUSD": 1600,
+          "effortWeeks": 1.5
+        }
+      ],
+      "lineItems": [
+        {
+          "id": "base-full-stack",
+          "label": "Full-Stack App Foundation Architecture",
+          "costUSD": 3600,
+          "effortWeeks": 4,
+          "kind": "base"
+        },
+        {
+          "id": "property-ops",
+          "label": "Tenant & Property Workflow Suite",
+          "costUSD": 1850,
+          "effortWeeks": 1.8,
+          "kind": "module"
+        },
+        {
+          "id": "payments-billing",
+          "label": "Payments & Subscription Billing",
+          "costUSD": 1400,
+          "effortWeeks": 1.2,
+          "kind": "module"
+        },
+        {
+          "id": "auth-rbac",
+          "label": "Auth, SSO & Role-Based Access",
+          "costUSD": 1100,
+          "effortWeeks": 1,
+          "kind": "module"
+        },
+        {
+          "id": "admin-analytics",
+          "label": "Admin Console & Live Analytics",
+          "costUSD": 1600,
+          "effortWeeks": 1.5,
+          "kind": "module"
+        },
+        {
+          "id": "tier-growth",
+          "label": "Growth Scale Hardening (1.38x)",
+          "costUSD": 3629,
+          "effortWeeks": 2.2,
+          "kind": "tier-adjustment"
+        }
+      ],
+      "minCostUSD": 11900,
+      "maxCostUSD": 15200,
+      "targetCostUSD": 13200,
+      "minCostINR": 1000000,
+      "maxCostINR": 1280000,
+      "targetCostINR": 1110000,
+      "estimatedWeeks": 11,
+      "recommendedTeamSize": 3,
+      "recommendedStack": [
+        "React 19",
+        "TypeScript",
+        "Next.js / Vite",
+        "Node.js",
+        "PostgreSQL",
+        "TenantEase Core",
+        "Scheduled Jobs",
+        "Document Vault",
+        "Stripe",
+        "Razorpay",
+        "Idempotent Webhooks",
+        "OAuth 2.0",
+        "RBAC Middleware",
+        "Audit Trail",
+        "REST API",
+        "Recharts / Telemetry",
+        "Role Views"
+      ],
+      "roadmap": [
+        {
+          "phase": "Phase 01",
+          "title": "Discovery & Architecture",
+          "weeks": "Weeks 1–2",
+          "deliverables": [
+            "System architecture RFC",
+            "Data & API schema",
+            "UI wireframes & milestone plan"
+          ]
+        },
+        {
+          "phase": "Phase 02",
+          "title": "Core Engineering Sprint",
+          "weeks": "Weeks 3–7",
+          "deliverables": [
+            "Full-Stack App foundation build",
+            "4 scoped feature module(s)",
+            "Iterative staging previews"
+          ]
+        },
+        {
+          "phase": "Phase 03",
+          "title": "Integration & Hardening",
+          "weeks": "Weeks 8–9",
+          "deliverables": [
+            "End-to-end QA & edge cases",
+            "Security & performance tuning",
+            "Observability & logging"
+          ]
+        },
+        {
+          "phase": "Phase 04",
+          "title": "Launch & Handover",
+          "weeks": "Weeks 10–11",
+          "deliverables": [
+            "Production deployment",
+            "Documentation & runbook",
+            "Post-launch stabilization"
+          ]
+        }
+      ],
+      "synergies": [
+        {
+          "product": "TenantEase",
+          "reason": "Directly maps to Cynbit’s property management digital ecosystem.",
+          "benefit": "Reduces custom boilerplate for tenant onboarding and billing."
+        }
+      ],
+      "confidenceLabel": "High"
+    },
+    "qualification": {
+      "score": 90,
+      "grade": "Hot",
+      "factors": [
+        "High-value scope ($12k+)",
+        "Well-defined feature modules",
+        "Company context provided",
+        "Work domain email",
+        "Detailed problem brief"
+      ]
+    }
+  },
+  {
+    "id": "CYN-2026-1040",
+    "createdAt": "2026-12-26T11:20:00.000Z",
+    "status": "Reviewed",
+    "currencyPreference": "USD",
+    "lead": {
+      "fullName": "Daniel Brooks",
+      "email": "dbrooks@northstarcollab.com",
+      "company": "Northstar Collab",
+      "industry": "SaaS & Technology",
+      "message": "Need a low-latency collaborative canvas backend using WebSockets and Redis with full CI/CD observability."
+    },
+    "scope": {
+      "pillarId": "cloud-realtime",
+      "moduleIds": [
+        "realtime-collab",
+        "auth-rbac",
+        "cicd-observability"
+      ],
+      "tierId": "enterprise",
+      "paceId": "standard"
+    },
+    "internalNote": "Confirm peak concurrent socket count before finalizing SLA.",
+    "updatedAt": "2026-12-26T11:20:00.000Z",
+    "estimate": {
+      "pillar": {
+        "id": "cloud-realtime",
+        "name": "Cloud Architecture & Real-Time Engines",
+        "shortName": "Cloud & Real-Time"
+      },
+      "tier": {
+        "id": "enterprise",
+        "name": "Enterprise Architecture"
+      },
+      "pace": {
+        "id": "standard",
+        "name": "Standard Cadence"
+      },
+      "selectedModules": [
+        {
+          "id": "realtime-collab",
+          "label": "WebSocket Real-Time Collaboration",
+          "costUSD": 2400,
+          "effortWeeks": 2
+        },
+        {
+          "id": "auth-rbac",
+          "label": "Auth, SSO & Role-Based Access",
+          "costUSD": 1100,
+          "effortWeeks": 1
+        },
+        {
+          "id": "cicd-observability",
+          "label": "CI/CD, Containers & Observability",
+          "costUSD": 1700,
+          "effortWeeks": 1.5
+        }
+      ],
+      "lineItems": [
+        {
+          "id": "base-cloud-realtime",
+          "label": "Cloud & Real-Time Foundation Architecture",
+          "costUSD": 4800,
+          "effortWeeks": 5,
+          "kind": "base"
+        },
+        {
+          "id": "realtime-collab",
+          "label": "WebSocket Real-Time Collaboration",
+          "costUSD": 2400,
+          "effortWeeks": 2,
+          "kind": "module"
+        },
+        {
+          "id": "auth-rbac",
+          "label": "Auth, SSO & Role-Based Access",
+          "costUSD": 1100,
+          "effortWeeks": 1,
+          "kind": "module"
+        },
+        {
+          "id": "cicd-observability",
+          "label": "CI/CD, Containers & Observability",
+          "costUSD": 1700,
+          "effortWeeks": 1.5,
+          "kind": "module"
+        },
+        {
+          "id": "tier-enterprise",
+          "label": "Enterprise Architecture Hardening (1.85x)",
+          "costUSD": 8500,
+          "effortWeeks": 5.1,
+          "kind": "tier-adjustment"
+        }
+      ],
+      "minCostUSD": 16700,
+      "maxCostUSD": 21300,
+      "targetCostUSD": 18500,
+      "minCostINR": 1400000,
+      "maxCostINR": 1790000,
+      "targetCostINR": 1550000,
+      "estimatedWeeks": 14,
+      "recommendedTeamSize": 4,
+      "recommendedStack": [
+        "TypeScript",
+        "Node.js",
+        "WebSockets",
+        "Redis",
+        "Docker",
+        "AWS / GCP",
+        "Socket.io / WS",
+        "Redis Pub/Sub",
+        "CRDT Sync",
+        "OAuth 2.0",
+        "RBAC Middleware",
+        "Audit Trail",
+        "GitHub Actions",
+        "OpenTelemetry"
+      ],
+      "roadmap": [
+        {
+          "phase": "Phase 01",
+          "title": "Discovery & Architecture",
+          "weeks": "Weeks 1–3",
+          "deliverables": [
+            "System architecture RFC",
+            "Data & API schema",
+            "UI wireframes & milestone plan"
+          ]
+        },
+        {
+          "phase": "Phase 02",
+          "title": "Core Engineering Sprint",
+          "weeks": "Weeks 4–9",
+          "deliverables": [
+            "Cloud & Real-Time foundation build",
+            "3 scoped feature module(s)",
+            "Iterative staging previews"
+          ]
+        },
+        {
+          "phase": "Phase 03",
+          "title": "Integration & Hardening",
+          "weeks": "Weeks 10–12",
+          "deliverables": [
+            "End-to-end QA & edge cases",
+            "Security & performance tuning",
+            "Observability & logging"
+          ]
+        },
+        {
+          "phase": "Phase 04",
+          "title": "Launch & Handover",
+          "weeks": "Weeks 13–14",
+          "deliverables": [
+            "Production deployment",
+            "Documentation & runbook",
+            "Post-launch stabilization"
+          ]
+        }
+      ],
+      "synergies": [
+        {
+          "product": "BitElevate",
+          "reason": "Optional engineering enablement and QA capacity.",
+          "benefit": "Supports documentation, regression testing, and long-term maintenance."
+        }
+      ],
+      "confidenceLabel": "High"
+    },
+    "qualification": {
+      "score": 90,
+      "grade": "Hot",
+      "factors": [
+        "High-value scope ($12k+)",
+        "Well-defined feature modules",
+        "Company context provided",
+        "Work domain email",
+        "Detailed problem brief"
+      ]
+    }
+  },
+  {
+    "id": "CYN-2026-1039",
+    "createdAt": "2026-12-25T16:05:00.000Z",
+    "status": "New",
+    "currencyPreference": "INR",
+    "lead": {
+      "fullName": "Meera Nair",
+      "email": "meera@auraskincare.in",
+      "company": "Aura Skincare D2C",
+      "industry": "E-Commerce & Retail",
+      "message": "We want faster Core Web Vitals, structured SEO schema, and automated sentiment replies for customer reviews."
+    },
+    "scope": {
+      "pillarId": "growth-seo",
+      "moduleIds": [
+        "seo-schema",
+        "reputation-ai",
+        "design-system"
+      ],
+      "tierId": "mvp",
+      "paceId": "standard"
+    },
+    "internalNote": "",
+    "updatedAt": "2026-12-25T16:05:00.000Z",
+    "estimate": {
+      "pillar": {
+        "id": "growth-seo",
+        "name": "Technical SEO & Conversion Systems",
+        "shortName": "Growth & SEO"
+      },
+      "tier": {
+        "id": "mvp",
+        "name": "MVP Launch"
+      },
+      "pace": {
+        "id": "standard",
+        "name": "Standard Cadence"
+      },
+      "selectedModules": [
+        {
+          "id": "seo-schema",
+          "label": "Technical SEO & Core Web Vitals",
+          "costUSD": 950,
+          "effortWeeks": 1
+        },
+        {
+          "id": "reputation-ai",
+          "label": "AI Review & Sentiment Automation",
+          "costUSD": 1450,
+          "effortWeeks": 1.2
+        },
+        {
+          "id": "design-system",
+          "label": "Responsive UI System & Motion",
+          "costUSD": 1300,
+          "effortWeeks": 1.2
+        }
+      ],
+      "lineItems": [
+        {
+          "id": "base-growth-seo",
+          "label": "Growth & SEO Foundation Architecture",
+          "costUSD": 2100,
+          "effortWeeks": 2.5,
+          "kind": "base"
+        },
+        {
+          "id": "seo-schema",
+          "label": "Technical SEO & Core Web Vitals",
+          "costUSD": 950,
+          "effortWeeks": 1,
+          "kind": "module"
+        },
+        {
+          "id": "reputation-ai",
+          "label": "AI Review & Sentiment Automation",
+          "costUSD": 1450,
+          "effortWeeks": 1.2,
+          "kind": "module"
+        },
+        {
+          "id": "design-system",
+          "label": "Responsive UI System & Motion",
+          "costUSD": 1300,
+          "effortWeeks": 1.2,
+          "kind": "module"
+        }
+      ],
+      "minCostUSD": 5200,
+      "maxCostUSD": 6700,
+      "targetCostUSD": 5800,
+      "minCostINR": 440000,
+      "maxCostINR": 560000,
+      "targetCostINR": 490000,
+      "estimatedWeeks": 5,
+      "recommendedTeamSize": 3,
+      "recommendedStack": [
+        "Next.js SSR",
+        "Schema.org JSON-LD",
+        "Lighthouse CI",
+        "GA4 / PostHog",
+        "Edge CDN",
+        "JSON-LD",
+        "SSR/ISR",
+        "Sentiment NLP",
+        "Revio Engine",
+        "Digest Alerts",
+        "Tailwind CSS",
+        "WCAG AA",
+        "Design Tokens"
+      ],
+      "roadmap": [
+        {
+          "phase": "Phase 01",
+          "title": "Discovery & Architecture",
+          "weeks": "Week 1",
+          "deliverables": [
+            "System architecture RFC",
+            "Data & API schema",
+            "UI wireframes & milestone plan"
+          ]
+        },
+        {
+          "phase": "Phase 02",
+          "title": "Core Engineering Sprint",
+          "weeks": "Weeks 2–3",
+          "deliverables": [
+            "Growth & SEO foundation build",
+            "3 scoped feature module(s)",
+            "Iterative staging previews"
+          ]
+        },
+        {
+          "phase": "Phase 03",
+          "title": "Integration & Hardening",
+          "weeks": "Weeks 4–4",
+          "deliverables": [
+            "End-to-end QA & edge cases",
+            "Security & performance tuning",
+            "Observability & logging"
+          ]
+        },
+        {
+          "phase": "Phase 04",
+          "title": "Launch & Handover",
+          "weeks": "Week 5",
+          "deliverables": [
+            "Production deployment",
+            "Documentation & runbook",
+            "Post-launch stabilization"
+          ]
+        }
+      ],
+      "synergies": [
+        {
+          "product": "Revio",
+          "reason": "Aligned with AI reputation intelligence and review automation workflows.",
+          "benefit": "Can accelerate go-live by reusing pre-built sentiment pipelines."
+        }
+      ],
+      "confidenceLabel": "High"
+    },
+    "qualification": {
+      "score": 74,
+      "grade": "Warm",
+      "factors": [
+        "Compact starter scope",
+        "Well-defined feature modules",
+        "Company context provided",
+        "Work domain email",
+        "Detailed problem brief"
+      ]
+    }
+  }
+]

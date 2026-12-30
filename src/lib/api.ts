@@ -29,6 +29,11 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  getHealth: () =>
+    request<{
+      status: string;
+      mongodb: { connected: boolean; database: string | null };
+    }>('/api/health'),
   getCatalog: () => request<CatalogResponse>('/api/catalog'),
   calculateEstimate: (scope: ScopeInput) =>
     request<EstimateResult>('/api/estimate', {
@@ -53,5 +58,33 @@ export const api = {
   deleteBlueprint: (id: string) =>
     request<void>(`/api/blueprints/${encodeURIComponent(id)}`, {
       method: 'DELETE',
+    }),
+  submitContact: (payload: {
+    fullName: string;
+    email: string;
+    company?: string;
+    topic: string;
+    message: string;
+  }) =>
+    request<{ id: string; createdAt: string }>('/api/contacts', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  submitApplication: (payload: {
+    fullName: string;
+    email: string;
+    roleTitle: string;
+    track: string;
+    portfolioUrl?: string;
+    note?: string;
+  }) =>
+    request<{ id: string; createdAt: string }>('/api/applications', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  subscribeNewsletter: (email: string) =>
+    request<{ email: string; alreadySubscribed: boolean }>('/api/newsletter', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
     }),
 };

@@ -1,37 +1,36 @@
+import { motion, useInView } from 'framer-motion';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 interface RevealProps {
   children: ReactNode;
   className?: string;
-  delayClass?: '' | 'delay-1' | 'delay-2' | 'delay-3' | 'delay-4';
+  delay?: number;
 }
 
-export function Reveal({ children, className = '', delayClass = '' }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
+export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
   return (
-    <div ref={ref} className={`reveal ${delayClass} ${visible ? 'is-visible' : ''} ${className}`}>
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.58, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
       {children}
-    </div>
+    </motion.div>
+  );
+}
+
+export function PageShell({ children }: { children: ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -43,46 +42,26 @@ interface AnimatedCounterProps {
 
 export function AnimatedCounter({ end, suffix = '', durationMs = 1100 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.35 });
   const [value, setValue] = useState(0);
-  const startedRef = useRef(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    if (!isInView) return;
+    const startTime = performance.now();
+    let frame = 0;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setValue(end);
-      return;
-    }
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / durationMs);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(eased * end));
+      if (progress < 1) {
+        frame = window.requestAnimationFrame(tick);
+      }
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!startedRef.current && entries.some((e) => e.isIntersecting)) {
-          startedRef.current = true;
-          const startTime = performance.now();
-
-          const tick = (now: number) => {
-            const elapsed = now - startTime;
-            const progress = Math.min(1, elapsed / durationMs);
-            // Ease-out cubic
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setValue(Math.round(eased * end));
-            if (progress < 1) {
-              window.requestAnimationFrame(tick);
-            }
-          };
-
-          window.requestAnimationFrame(tick);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [end, durationMs]);
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [isInView, end, durationMs]);
 
   return (
     <span ref={ref} className="tabular-nums">

@@ -1,14 +1,6 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { BlueprintStatus, CurrencyCode } from './data/catalog.js';
 import { calculateEstimate, calculateLeadScore, type EstimateResult, type ScopeInput } from './estimator.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const DATA_DIR = path.join(__dirname, 'data');
-const DATA_FILE = path.join(DATA_DIR, 'blueprints.json');
-const TEMP_FILE = path.join(DATA_DIR, 'blueprints.tmp.json');
+import { BlueprintModel } from './models.js';
 
 export interface BlueprintRecord {
   id: string;
@@ -137,27 +129,18 @@ function buildSeedRecords(): BlueprintRecord[] {
   });
 }
 
-async function ensureStoreFile(): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  try {
-    await fs.access(DATA_FILE);
-  } catch {
+export async function seedBlueprintsIfEmpty(): Promise<void> {
+  const count = await BlueprintModel.countDocuments();
+  if (count === 0) {
     const seeded = buildSeedRecords();
-    await fs.writeFile(DATA_FILE, JSON.stringify(seeded, null, 2), 'utf-8');
+    await BlueprintModel.insertMany(seeded);
+    console.log(`[DB] Seeded ${seeded.length} sample blueprints into MongoDB.`);
   }
 }
 
 export async function readBlueprints(): Promise<BlueprintRecord[]> {
-  await ensureStoreFile();
-  const raw = await fs.readFile(DATA_FILE, 'utf-8');
-  const parsed = JSON.parse(raw) as BlueprintRecord[];
-  return parsed.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-}
-
-async function writeBlueprints(records: BlueprintRecord[]): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(TEMP_FILE, JSON.stringify(records, null, 2), 'utf-8');
-  await fs.rename(TEMP_FILE, DATA_FILE);
+  const docs = await BlueprintModel.find({}, { _id: 0 }).sort({ createdAt: -1 }).lean();
+  return docs as unknown as BlueprintRecord[];
 }
 
 export async function createBlueprint(input: {
@@ -165,7 +148,6 @@ export async function createBlueprint(input: {
   scope: ScopeInput;
   currencyPreference: CurrencyCode;
 }): Promise<BlueprintRecord> {
-  const existing = await readBlueprints();
   const estimate = calculateEstimate(input.scope);
   const qualification = calculateLeadScore(estimate, input.lead);
 
@@ -185,8 +167,7 @@ export async function createBlueprint(input: {
     internalNote: '',
   };
 
-  existing.unshift(record);
-  await writeBlueprints(existing);
+  await BlueprintModel.create(record);
   return record;
 }
 
@@ -194,26 +175,22 @@ export async function updateBlueprint(
   id: string,
   patch: { status?: BlueprintStatus; internalNote?: string },
 ): Promise<BlueprintRecord | null> {
-  const existing = await readBlueprints();
-  const index = existing.findIndex((r) => r.id === id);
-  if (index === -1) return null;
-
-  const updated: BlueprintRecord = {
-    ...existing[index],
-    status: patch.status ?? existing[index].status,
-    internalNote: patch.internalNote ?? existing[index].internalNote,
+  const updateFields: Record<string, string> = {
     updatedAt: new Date().toISOString(),
   };
+  if (patch.status !== undefined) updateFields.status = patch.status;
+  if (patch.internalNote !== undefined) updateFields.internalNote = patch.internalNote;
 
-  existing[index] = updated;
-  await writeBlueprints(existing);
-  return updated;
+  const updated = await BlueprintModel.findOneAndUpdate(
+    { id },
+    { $set: updateFields },
+    { returnDocument: 'after', projection: { _id: 0 } },
+  ).lean();
+
+  return (updated as unknown as BlueprintRecord | null) ?? null;
 }
 
 export async function deleteBlueprint(id: string): Promise<boolean> {
-  const existing = await readBlueprints();
-  const filtered = existing.filter((r) => r.id !== id);
-  if (filtered.length === existing.length) return false;
-  await writeBlueprints(filtered);
-  return true;
+  const res = await BlueprintModel.deleteOne({ id });
+  return res.deletedCount > 0;
 }

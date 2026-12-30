@@ -292,9 +292,9 @@ export function CynbitShowcase({ onPickTrackAndScroll, onJumpToBuilder }: Cynbit
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
               {DOMAINS.map((domain, idx) => {
                 const Icon = domain.icon;
-                const delay = (['', 'delay-1', 'delay-2', 'delay-3'] as const)[idx] ?? '';
+                const delay = idx * 0.08;
                 return (
-                  <Reveal key={domain.title} delayClass={delay}>
+                  <Reveal key={domain.title} delay={delay}>
                     <button
                       type="button"
                       onClick={() => onPickTrackAndScroll(domain.pillarId)}
@@ -323,7 +323,7 @@ export function CynbitShowcase({ onPickTrackAndScroll, onJumpToBuilder }: Cynbit
 
             {/* 2×2 Animated Stats Bento */}
             <div className="grid grid-cols-2 gap-4 lg:col-span-4">
-              <Reveal delayClass="delay-1">
+              <Reveal delay={0.08}>
                 <div className="bento-lift flex h-full flex-col items-center justify-center rounded-[22px] border border-[#2E8B93]/25 bg-[#16272A] px-4 py-8 text-center">
                   <div className="font-display text-[36px] font-bold tracking-tight text-[#7AC7CF] sm:text-[40px]">
                     <AnimatedCounter end={98} suffix="%" />
@@ -334,7 +334,7 @@ export function CynbitShowcase({ onPickTrackAndScroll, onJumpToBuilder }: Cynbit
                 </div>
               </Reveal>
 
-              <Reveal delayClass="delay-2">
+              <Reveal delay={0.16}>
                 <div className="bento-lift flex h-full flex-col items-center justify-center rounded-[22px] border border-white/8 bg-[#1E2527] px-4 py-8 text-center">
                   <div className="font-display text-[34px] font-bold tracking-tight text-[#7AC7CF] sm:text-[38px]">
                     24/7
@@ -345,7 +345,7 @@ export function CynbitShowcase({ onPickTrackAndScroll, onJumpToBuilder }: Cynbit
                 </div>
               </Reveal>
 
-              <Reveal delayClass="delay-3">
+              <Reveal delay={0.24}>
                 <div className="bento-lift flex h-full flex-col items-center justify-center rounded-[22px] border border-white/8 bg-[#1E2527] px-4 py-8 text-center">
                   <div className="font-display text-[36px] font-bold tracking-tight text-[#B5D7DA] sm:text-[40px]">
                     <AnimatedCounter end={3} suffix="x" />
@@ -356,7 +356,7 @@ export function CynbitShowcase({ onPickTrackAndScroll, onJumpToBuilder }: Cynbit
                 </div>
               </Reveal>
 
-              <Reveal delayClass="delay-4">
+              <Reveal delay={0.32}>
                 <div className="bento-lift flex h-full flex-col items-center justify-center rounded-[22px] border border-white/8 bg-[#1E2527] px-4 py-8 text-center">
                   <div className="font-display text-[36px] font-bold tracking-tight text-[#7AC7CF] sm:text-[40px]">
                     <AnimatedCounter end={6} suffix="+" />
