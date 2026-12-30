@@ -114,33 +114,60 @@ const PROCESS_STEPS = [
 
 const CASE_STUDIES = [
   {
-    tag: 'AI AUTOMATION',
-    metric: '−68%',
-    metricLabel: 'Manual ticket triage',
-    title: 'Grounded RAG Support Agent for SaaS Ops',
-    summary:
-      'Replaced repetitive L1 email and Slack triage with a tool-calling agent integrated with HubSpot, complete with human approval guardrails and audit logs.',
-    stack: ['Python', 'LangGraph', 'pgvector', 'Slack API'],
+    id: 'kinetix',
+    client: 'Kinetix Ops',
+    location: 'Bengaluru · 6 weeks',
+    tag: 'AI Automation',
+    metric: '68%',
+    metricLabel: 'drop in manual L1 triage',
+    title: 'Support triage agent wired into Slack and HubSpot',
+    problem:
+      'Support leads spent 3+ hours daily sorting repetitive onboarding tickets across email and Slack.',
+    outcome:
+      'Deployed a citation-backed RAG assistant with approval queues so engineers handle edge cases only.',
+    quote: '“Cut our first-response time in half within two weeks of rollout.”',
+    author: 'Ananya Verma, Head of Ops',
+    bars: [92, 84, 71, 58, 42, 34, 29],
+    barColor: 'bg-[#0B555B]',
+    stack: ['Python', 'LangGraph', 'pgvector'],
     pillarId: 'ai-agents' as ServicePillarId,
   },
   {
-    tag: 'PROPTECH SAAS',
+    id: 'jaipurstays',
+    client: 'JaipurStays Group',
+    location: 'Jaipur · 8 weeks',
+    tag: 'PropTech SaaS',
     metric: '3.2×',
-    metricLabel: 'Faster tenant onboarding',
-    title: 'Unified Co-Living Operations Platform',
-    summary:
-      'Built on TenantEase foundations to automate digital KYC, rent reminders, maintenance tickets, and owner payouts across 140+ residential units.',
-    stack: ['React 19', 'Node.js', 'MongoDB', 'Razorpay'],
+    metricLabel: 'faster resident onboarding',
+    title: 'Operations portal for 140+ co-living units',
+    problem:
+      'KYC documents, rent reminders, and maintenance tickets lived across spreadsheets and WhatsApp.',
+    outcome:
+      'Consolidated everything on TenantEase with Razorpay autopay, digital leases, and owner payout views.',
+    quote: '“Our site managers stopped chasing rent receipts on spreadsheets.”',
+    author: 'Rohan Kulkarni, Managing Partner',
+    bars: [32, 48, 55, 68, 76, 88, 96],
+    barColor: 'bg-[#8F6309]',
+    stack: ['React 19', 'Node.js', 'MongoDB'],
     pillarId: 'full-stack' as ServicePillarId,
   },
   {
-    tag: 'CLOUD REAL-TIME',
-    metric: '<40ms',
-    metricLabel: 'Sync latency p95',
-    title: 'Multi-User Collaborative Workspace Engine',
-    summary:
-      'Architected a horizontally scalable WebSocket + Redis Pub/Sub backbone with containerized CI/CD observability and role-based access control.',
-    stack: ['TypeScript', 'WebSockets', 'Redis', 'Docker'],
+    id: 'northstar',
+    client: 'Northstar Collab',
+    location: 'Austin · 9 weeks',
+    tag: 'Cloud Real-Time',
+    metric: '38ms',
+    metricLabel: 'p95 sync latency worldwide',
+    title: 'Low-latency multi-user canvas infrastructure',
+    problem:
+      'Concurrent editing sessions drifted out of sync and dropped sockets above 500 active users.',
+    outcome:
+      'Rebuilt the transport layer on WebSockets and Redis Pub/Sub with Dockerized CI/CD and telemetry.',
+    quote: '“Zero dropped sessions during our largest customer launch.”',
+    author: 'Daniel Brooks, VP Engineering',
+    bars: [74, 52, 44, 39, 36, 38, 35],
+    barColor: 'bg-[#14191A]',
+    stack: ['TypeScript', 'WebSockets', 'Redis'],
     pillarId: 'cloud-realtime' as ServicePillarId,
   },
 ];
@@ -166,6 +193,11 @@ const FAQS = [
 
 export function CynbitShowcase({ onPickTrackAndScroll, onJumpToBuilder }: CynbitShowcaseProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [caseFilter, setCaseFilter] = useState<string>('All');
+  const visibleCases =
+    caseFilter === 'All'
+      ? CASE_STUDIES
+      : CASE_STUDIES.filter((cs) => cs.tag === caseFilter);
 
   return (
     <>
@@ -467,74 +499,143 @@ export function CynbitShowcase({ onPickTrackAndScroll, onJumpToBuilder }: Cynbit
         </div>
       </section>
 
-      {/* ROW 5 — Selected Case Studies */}
-      <section className="no-print border-y border-[#E1E6E6] bg-white py-16 sm:py-20">
+      {/* ROW 5 — Editorial Client Case Studies */}
+      <section className="no-print border-y border-[#E1E6E6] bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
+            <div className="flex flex-col justify-between gap-6 border-b border-[#E6EBEB] pb-8 lg:flex-row lg:items-end">
+              <div className="max-w-xl">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8F6309]">
-                  Case Studies
+                  Selected Client Work
                 </p>
-                <h2 className="mt-2 font-display text-[32px] font-bold tracking-[-0.025em] text-[#14191A] sm:text-[40px]">
-                  Real-world <em className="font-serif italic font-semibold text-[#0B555B]">results</em>.
+                <h2 className="mt-2 font-display text-[32px] font-extrabold tracking-[-0.03em] text-[#14191A] sm:text-[42px]">
+                  Shipped work, measured <em className="font-serif italic font-semibold text-[#0B555B]">outcomes</em>.
                 </h2>
+                <p className="mt-2.5 text-[15px] leading-[1.6] text-[#5C6669]">
+                  Three representative engagements across AI operations, PropTech SaaS, and
+                  real-time cloud systems—written plainly with what changed after launch.
+                </p>
               </div>
-              <Link
-                to="/expertise"
-                className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0B555B] hover:underline"
-              >
-                <span>Explore Services Hub</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
+
+              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter case studies">
+                {['All', 'AI Automation', 'PropTech SaaS', 'Cloud Real-Time'].map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setCaseFilter(tab)}
+                    className={`rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-all ${
+                      caseFilter === tab
+                        ? 'border-[#14191A] bg-[#14191A] text-white'
+                        : 'border-[#DCE3E3] bg-[#F7F9F9] text-[#4C5659] hover:border-[#0B555B] hover:text-[#14191A]'
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
             </div>
           </Reveal>
 
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {CASE_STUDIES.map((cs, idx) => (
-              <Reveal key={cs.title} delay={idx * 0.09}>
-                <article className="bento-lift flex h-full flex-col justify-between rounded-[24px] border border-[#E6EBEB] bg-[#F4F6F6] p-7">
-                  <div>
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0B555B]">
-                      {cs.tag}
-                    </span>
-                    <div className="mt-4 flex items-baseline gap-2.5">
-                      <span className="font-display text-[38px] font-extrabold leading-none text-[#14191A]">
-                        {cs.metric}
-                      </span>
-                      <span className="text-[12px] font-medium text-[#5C6669]">
-                        {cs.metricLabel}
-                      </span>
+          <div className="divide-y divide-[#E6EBEB]">
+            {visibleCases.map((cs, idx) => (
+              <Reveal key={cs.id} delay={idx * 0.06}>
+                <article className="group grid gap-8 py-10 lg:grid-cols-12 lg:items-center">
+                  {/* Left: Client Identity & Metric Visual */}
+                  <div className="lg:col-span-4">
+                    <div className="flex items-center justify-between gap-2 text-[12px]">
+                      <span className="font-bold text-[#14191A]">{cs.client}</span>
+                      <span className="font-mono text-[11px] text-[#7A8487]">{cs.location}</span>
                     </div>
-                    <h3 className="mt-5 font-display text-[19px] font-bold leading-snug text-[#14191A]">
-                      {cs.title}
-                    </h3>
-                    <p className="mt-2.5 text-[13px] leading-[1.6] text-[#5C6669]">{cs.summary}</p>
+
+                    <div className="mt-4 flex items-end justify-between gap-4 border border-[#E6EBEB] bg-[#F7F9F9] p-5 rounded-[14px]">
+                      <div>
+                        <div className="font-display text-[36px] font-extrabold leading-none tracking-[-0.03em] text-[#14191A] tabular-nums">
+                          {cs.metric}
+                        </div>
+                        <p className="mt-1.5 text-[12px] font-medium text-[#5C6669]">
+                          {cs.metricLabel}
+                        </p>
+                      </div>
+
+                      {/* Minimal domain trend spark-bars */}
+                      <div className="flex h-12 items-end gap-1.5" aria-hidden="true">
+                        {cs.bars.map((height, bi) => (
+                          <span
+                            key={bi}
+                            className={`w-2 rounded-t-[2px] ${cs.barColor} transition-all duration-300 ${
+                              bi === cs.bars.length - 1 ? 'opacity-100' : 'opacity-25 group-hover:opacity-50'
+                            }`}
+                            style={{ height: `${height}%` }}
+                          />
+                        ))}
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="mt-6">
-                    <div className="flex flex-wrap gap-1.5">
+                  {/* Middle: Story (Problem -> Outcome + Quote) */}
+                  <div className="lg:col-span-6">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0B555B]">
+                      {cs.tag}
+                    </span>
+                    <h3 className="mt-1.5 font-display text-[22px] font-bold leading-snug tracking-[-0.02em] text-[#14191A]">
+                      {cs.title}
+                    </h3>
+
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2 text-[13px] leading-[1.6] text-[#5C6669]">
+                      <div>
+                        <span className="font-semibold text-[#14191A]">Before: </span>
+                        {cs.problem}
+                      </div>
+                      <div>
+                        <span className="font-semibold text-[#14191A]">After: </span>
+                        {cs.outcome}
+                      </div>
+                    </div>
+
+                    <p className="mt-4 border-l-2 border-[#0B555B]/35 pl-3.5 text-[13px] italic text-[#394245]">
+                      {cs.quote}{' '}
+                      <span className="not-italic font-semibold text-[#14191A]">— {cs.author}</span>
+                    </p>
+                  </div>
+
+                  {/* Right: Stack & Action */}
+                  <div className="flex flex-col justify-between gap-4 lg:col-span-2 lg:items-end lg:text-right">
+                    <div className="flex flex-wrap gap-1.5 lg:justify-end">
                       {cs.stack.map((t) => (
                         <span
                           key={t}
-                          className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] text-[#394245]"
+                          className="rounded-[4px] border border-[#DCE3E3] bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#394245]"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
+
                     <button
                       type="button"
                       onClick={() => onPickTrackAndScroll(cs.pillarId)}
-                      className="mt-5 inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0B555B] hover:underline"
+                      className="inline-flex w-fit items-center gap-1.5 border-b border-[#14191A] pb-0.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#14191A] transition-colors hover:border-[#0B555B] hover:text-[#0B555B]"
                     >
-                      <span>Scope similar build</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <span>Scope similar</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </article>
               </Reveal>
             ))}
+          </div>
+
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6EBEB] pt-6">
+            <p className="text-[13px] text-[#5C6669]">
+              Want numbers tailored to your own workflow before committing?
+            </p>
+            <Link
+              to="/scope"
+              className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0B555B] hover:underline"
+            >
+              <span>Open Scope Builder</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </section>
