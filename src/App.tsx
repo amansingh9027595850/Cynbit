@@ -77,17 +77,24 @@ export default function App() {
     let active = true;
     (async () => {
       try {
-        const [cat, records] = await Promise.all([api.getCatalog(), api.listBlueprints()]);
+        const cat = await api.getCatalog();
         if (!active) return;
         setCatalog(cat);
-        setBlueprints(records);
       } catch (err) {
         if (!active) return;
         setBootstrapError(
           err instanceof Error
             ? err.message
-            : 'Unable to reach the API server. Make sure the backend & MongoDB are running.',
+            : 'Unable to reach the API server. Make sure the backend is running.',
         );
+        return;
+      }
+
+      try {
+        const records = await api.listBlueprints();
+        if (active) setBlueprints(records);
+      } catch (err) {
+        console.warn('Could not load blueprints yet:', err);
       }
     })();
     return () => {
