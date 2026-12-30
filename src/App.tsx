@@ -1,9 +1,10 @@
 import { AlertTriangle, Loader2 } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BriefModal } from './components/BriefModal';
+import { CynbitShowcase } from './components/CynbitShowcase';
 import { EstimatePanel } from './components/EstimatePanel';
 import { Footer } from './components/Footer';
-import { Hero } from './components/Hero';
+import { Reveal } from './components/MotionPrimitives';
 import { Navbar, type ActiveView } from './components/Navbar';
 import { ScopeBuilder } from './components/ScopeBuilder';
 import { TriageDashboard } from './components/TriageDashboard';
@@ -26,6 +27,13 @@ const DEFAULT_SCOPE: ScopeInput = {
   paceId: 'standard',
 };
 
+const DEFAULT_MODULES: Record<ServicePillarId, string[]> = {
+  'ai-agents': ['llm-rag', 'admin-analytics'],
+  'full-stack': ['auth-rbac', 'admin-analytics', 'design-system'],
+  'cloud-realtime': ['realtime-collab', 'cicd-observability'],
+  'growth-seo': ['seo-schema', 'reputation-ai'],
+};
+
 export default function App() {
   const [activeView, setActiveView] = useState<ActiveView>('scoper');
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
@@ -37,8 +45,6 @@ export default function App() {
   const [loadingBlueprints, setLoadingBlueprints] = useState(false);
   const [bootstrapError, setBootstrapError] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
-
-  const builderRef = useRef<HTMLDivElement>(null);
 
   const loadBlueprints = useCallback(async () => {
     setLoadingBlueprints(true);
@@ -96,13 +102,7 @@ export default function App() {
   }, [catalog, scope]);
 
   const handleSelectPillar = (pillarId: ServicePillarId) => {
-    const defaultModules: Record<ServicePillarId, string[]> = {
-      'ai-agents': ['llm-rag', 'admin-analytics'],
-      'full-stack': ['auth-rbac', 'admin-analytics', 'design-system'],
-      'cloud-realtime': ['realtime-collab', 'cicd-observability'],
-      'growth-seo': ['seo-schema', 'reputation-ai'],
-    };
-    setScope((prev) => ({ ...prev, pillarId, moduleIds: defaultModules[pillarId] }));
+    setScope((prev) => ({ ...prev, pillarId, moduleIds: DEFAULT_MODULES[pillarId] }));
   };
 
   const handleToggleModule = (moduleId: string) => {
@@ -125,68 +125,96 @@ export default function App() {
     setScope((prev) => ({ ...prev, paceId }));
   };
 
-  const scrollToBuilder = () => {
-    setActiveView('scoper');
+  const jumpToSection = (sectionId: string) => {
+    if (activeView !== 'scoper') {
+      setActiveView('scoper');
+    }
     window.setTimeout(() => {
-      builderRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 40);
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  const handlePickTrackAndScroll = (pillarId: ServicePillarId) => {
+    handleSelectPillar(pillarId);
+    jumpToSection('scope-builder');
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F9F8F6] text-[#1C1917]">
+    <div className="flex min-h-screen flex-col bg-[#F4F6F6] text-[#14191A]">
       <Navbar
         activeView={activeView}
-        onChangeView={setActiveView}
+        onChangeView={(view) => {
+          setActiveView(view);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         currency={currency}
         onChangeCurrency={setCurrency}
         blueprintCount={blueprints.length}
+        onJumpToSection={jumpToSection}
       />
 
       <main className="flex-1">
         {bootstrapError ? (
           <div className="mx-auto max-w-xl px-4 py-20 text-center">
-            <div className="spec-card p-8">
-              <AlertTriangle className="mx-auto h-7 w-7 text-[#AC3400]" />
-              <h1 className="mt-4 font-display text-[20px] font-semibold text-[#1C1917]">
+            <div className="rounded-[24px] border border-[#E6EBEB] bg-white p-8">
+              <AlertTriangle className="mx-auto h-7 w-7 text-[#8F6309]" />
+              <h1 className="mt-4 font-display text-[20px] font-bold text-[#14191A]">
                 Backend API unreachable
               </h1>
-              <p className="mt-2 text-[14px] text-[#57534E]">{bootstrapError}</p>
+              <p className="mt-2 text-[14px] text-[#5C6669]">{bootstrapError}</p>
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="mt-5 rounded-[4px] bg-[#00288E] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#1E40AF]"
+                className="mt-5 rounded-full bg-[#0B555B] px-5 py-2.5 text-[13px] font-bold text-white hover:bg-[#073D42]"
               >
                 Retry Connection
               </button>
             </div>
           </div>
         ) : !catalog ? (
-          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-[#57534E]">
-            <Loader2 className="h-6 w-6 animate-spin text-[#00288E]" />
-            <p className="font-mono text-[13px]">Loading Cynbit Blueprint Engine...</p>
+          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-[#5C6669]">
+            <Loader2 className="h-6 w-6 animate-spin text-[#0B555B]" />
+            <p className="font-mono text-[13px]">Loading Cynbit Experience...</p>
           </div>
         ) : activeView === 'scoper' ? (
           <>
-            <Hero
-              onJumpToBuilder={scrollToBuilder}
-              onOpenTriage={() => setActiveView('triage')}
+            <CynbitShowcase
+              onPickTrackAndScroll={handlePickTrackAndScroll}
+              onJumpToBuilder={() => jumpToSection('scope-builder')}
             />
-            <div
-              ref={builderRef}
-              className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10"
+
+            {/* Interactive Blueprint Scope Builder Section */}
+            <section
+              id="scope-builder"
+              className="mx-auto max-w-[1320px] scroll-mt-20 px-4 pt-14 pb-8 sm:px-6 lg:px-8 lg:pt-16"
             >
-              <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8">
-                <div>
-                  <ScopeBuilder
-                    catalog={catalog}
-                    scope={scope}
-                    currency={currency}
-                    onSelectPillar={handleSelectPillar}
-                    onToggleModule={handleToggleModule}
-                    onSelectTier={handleSelectTier}
-                    onSelectPace={handleSelectPace}
-                  />
+              <Reveal>
+                <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                  <div>
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B555B]">
+                      Interactive Feature Upgrade · Prototype
+                    </p>
+                    <h2 className="mt-1.5 font-display text-[28px] font-bold tracking-[-0.025em] text-[#14191A] sm:text-[34px]">
+                      Project Blueprint &amp; Scope Estimator
+                    </h2>
+                    <p className="mt-1.5 max-w-2xl text-[15px] text-[#5C6669]">
+                      Configure your requirements below to receive a live USD/INR estimate, sprint
+                      roadmap, and matched Cynbit SaaS synergies before booking a discovery call.
+                    </p>
+                  </div>
                 </div>
+              </Reveal>
+
+              <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_390px] lg:gap-8">
+                <ScopeBuilder
+                  catalog={catalog}
+                  scope={scope}
+                  currency={currency}
+                  onSelectPillar={handleSelectPillar}
+                  onToggleModule={handleToggleModule}
+                  onSelectTier={handleSelectTier}
+                  onSelectPace={handleSelectPace}
+                />
                 <div>
                   <EstimatePanel
                     estimate={estimate}
@@ -197,7 +225,7 @@ export default function App() {
                   />
                 </div>
               </div>
-            </div>
+            </section>
 
             {estimate && (
               <BriefModal
@@ -210,7 +238,10 @@ export default function App() {
                 onSubmitted={(record) => {
                   setBlueprints((prev) => [record, ...prev]);
                 }}
-                onOpenTriage={() => setActiveView('triage')}
+                onOpenTriage={() => {
+                  setActiveView('triage');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
               />
             )}
           </>

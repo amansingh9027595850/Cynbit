@@ -31,10 +31,10 @@ interface TriageDashboardProps {
 const STATUS_OPTIONS: BlueprintStatus[] = ['New', 'Reviewed', 'Qualified', 'Proposal Sent'];
 
 const STATUS_STYLES: Record<BlueprintStatus, string> = {
-  New: 'border-[#00288E]/30 bg-[#EFF4FF] text-[#002584]',
-  Reviewed: 'border-[#B45309]/30 bg-[#FEF3C7] text-[#78350F]',
-  Qualified: 'border-[#15803D]/30 bg-[#DCFCE7] text-[#14532D]',
-  'Proposal Sent': 'border-[#78716C]/40 bg-[#ECE9E3] text-[#1C1917]',
+  New: 'bg-[#E8F1F1] text-[#0B555B]',
+  Reviewed: 'bg-[#F6ECD4] text-[#8F6309]',
+  Qualified: 'bg-[#DCFCE7] text-[#14532D]',
+  'Proposal Sent': 'bg-[#E9ECEC] text-[#14191A]',
 };
 
 export function TriageDashboard({
@@ -119,17 +119,17 @@ export function TriageDashboard({
   };
 
   return (
-    <section className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#D6D3CD] pb-6">
+    <section className="animate-panel-fade mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-[#00288E]">
-            Internal Engineering Board · REST API Ledger
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B555B]">
+            Internal Engineering Board · Live REST API
           </p>
-          <h1 className="mt-1 font-display text-[28px] font-semibold tracking-[-0.02em] text-[#1C1917] sm:text-[32px]">
+          <h1 className="mt-1.5 font-display text-[30px] font-bold tracking-[-0.025em] text-[#14191A] sm:text-[36px]">
             Blueprint Triage Dashboard
           </h1>
-          <p className="mt-1 text-[14px] text-[#57534E]">
-            Structured submissions arrive pre-scored with itemized estimates, stack tags, and
+          <p className="mt-1 text-[15px] text-[#5C6669]">
+            Every structured submission arrives pre-scored with itemized estimates, stack tags, and
             persistent review workflow state.
           </p>
         </div>
@@ -138,7 +138,7 @@ export function TriageDashboard({
           type="button"
           onClick={onRefresh}
           disabled={loading}
-          className="mech-transition inline-flex items-center gap-2 rounded-[4px] border border-[#78716C] bg-white px-4 py-2 text-[13px] font-medium text-[#1C1917] hover:border-[#1C1917] disabled:opacity-60"
+          className="bento-lift inline-flex items-center gap-2 rounded-full border border-[#DCE3E3] bg-white px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0B555B] hover:border-[#0B555B] disabled:opacity-60"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh Pipeline</span>
@@ -146,59 +146,59 @@ export function TriageDashboard({
       </div>
 
       {feedback && (
-        <div className="mt-4 rounded-[4px] border border-[#15803D]/30 bg-[#DCFCE7] px-4 py-2 font-mono text-[12px] font-medium text-[#14532D]">
+        <div className="animate-panel-fade mt-4 rounded-[14px] bg-[#E8F1F1] px-4 py-2.5 font-mono text-[12px] font-semibold text-[#0B555B]">
           {feedback}
         </div>
       )}
 
-      {/* KPI Strip */}
-      <div className="mt-6 grid overflow-hidden rounded-[6px] border border-[#D6D3CD] bg-white sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#D6D3CD]">
-        {[
-          { label: 'Total Blueprints', value: String(metrics.total), sub: 'Persisted in API store' },
-          {
-            label: `Pipeline Value (${currency})`,
-            value: formatMoney(
+      {/* Dark/Teal/Light KPI Bento Row */}
+      <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="bento-lift rounded-[22px] border border-[#E6EBEB] bg-white p-5">
+          <p className="text-[12px] font-medium text-[#5C6669]">Total Blueprints</p>
+          <p className="mt-1.5 font-display text-[30px] font-bold text-[#14191A] tabular-nums">
+            {metrics.total}
+          </p>
+          <p className="mt-1 font-mono text-[11px] text-[#8A9497]">Persisted in API store</p>
+        </div>
+
+        <div className="bento-lift rounded-[22px] bg-[#0B555B] p-5 text-white">
+          <p className="text-[12px] font-medium text-white/75">Pipeline Value ({currency})</p>
+          <p className="mt-1.5 font-display text-[30px] font-bold text-white tabular-nums">
+            {formatMoney(
               metrics.pipelineUSD * (currency === 'INR' ? exchangeRate : 1),
               currency,
-            ),
-            sub: 'Target midpoint sum',
-          },
-          {
-            label: 'Avg Lead Score',
-            value: `${metrics.avgScore}/100`,
-            sub: 'Deterministic scoring',
-          },
-          {
-            label: 'Hot Leads (75+)',
-            value: String(metrics.hotCount),
-            sub: 'Ready for architect call',
-            accent: true,
-          },
-        ].map((kpi) => (
-          <div key={kpi.label} className="p-5">
-            <p className="text-[12px] font-medium text-[#57534E]">{kpi.label}</p>
-            <p
-              className={`mt-1 font-mono text-[24px] font-semibold tracking-[-0.02em] tabular-nums ${
-                kpi.accent ? 'text-[#AC3400]' : 'text-[#1C1917]'
-              }`}
-            >
-              {kpi.value}
-            </p>
-            <p className="mt-1 font-mono text-[11px] text-[#78716C]">{kpi.sub}</p>
-          </div>
-        ))}
+            )}
+          </p>
+          <p className="mt-1 font-mono text-[11px] text-white/65">Target midpoint sum</p>
+        </div>
+
+        <div className="bento-lift rounded-[22px] border border-[#E6EBEB] bg-white p-5">
+          <p className="text-[12px] font-medium text-[#5C6669]">Avg Lead Score</p>
+          <p className="mt-1.5 font-display text-[30px] font-bold text-[#14191A] tabular-nums">
+            {metrics.avgScore}/100
+          </p>
+          <p className="mt-1 font-mono text-[11px] text-[#8A9497]">Auto-qualified on submit</p>
+        </div>
+
+        <div className="bento-lift rounded-[22px] bg-[#14191A] p-5 text-white">
+          <p className="text-[12px] font-medium text-[#9EA8AB]">Hot Leads (75+)</p>
+          <p className="mt-1.5 font-display text-[30px] font-bold text-[#7AC7CF] tabular-nums">
+            {metrics.hotCount}
+          </p>
+          <p className="mt-1 font-mono text-[11px] text-[#7A8487]">Ready for architect call</p>
+        </div>
       </div>
 
       {/* Filters */}
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <div className="mt-7 flex flex-wrap items-center gap-3">
         <div className="relative min-w-[240px] flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9497]" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by ID, client, company, track, or industry..."
-            className="w-full rounded-[4px] border border-[#D6D3CD] bg-white py-2 pl-9 pr-3 text-[14px] text-[#1C1917] placeholder:text-[#78716C] focus:border-[#00288E] focus:outline-none"
+            className="w-full rounded-full border border-[#DCE3E3] bg-white py-2.5 pl-11 pr-4 text-[14px] text-[#14191A] placeholder:text-[#8A9497] focus:border-[#0B555B] focus:outline-none"
           />
         </div>
 
@@ -208,10 +208,10 @@ export function TriageDashboard({
               key={status}
               type="button"
               onClick={() => setStatusFilter(status)}
-              className={`mech-transition rounded-[4px] border px-3 py-1.5 text-[12px] font-medium ${
+              className={`rounded-full border px-3.5 py-2 text-[12px] font-semibold transition-all duration-200 ${
                 statusFilter === status
-                  ? 'border-[#00288E] bg-[#EFF4FF] text-[#00288E]'
-                  : 'border-[#D6D3CD] bg-white text-[#57534E] hover:border-[#78716C] hover:text-[#1C1917]'
+                  ? 'border-[#0B555B] bg-[#0B555B] text-white'
+                  : 'border-[#DCE3E3] bg-white text-[#5C6669] hover:border-[#0B555B]/40 hover:text-[#14191A]'
               }`}
             >
               {status === 'ALL' ? 'All' : status}
@@ -220,10 +220,10 @@ export function TriageDashboard({
         </div>
       </div>
 
-      {/* Structured Ledger */}
-      <div className="mt-5 overflow-hidden rounded-[6px] border border-[#D6D3CD] bg-white divide-y divide-[#D6D3CD]">
+      {/* Records List */}
+      <div className="mt-5 space-y-3">
         {filtered.length === 0 ? (
-          <div className="p-10 text-center text-[14px] text-[#57534E]">
+          <div className="rounded-[22px] border border-[#E6EBEB] bg-white p-10 text-center text-[14px] text-[#5C6669]">
             No blueprints match your current filter. Submit a new scope from the Scope Builder.
           </div>
         ) : (
@@ -232,36 +232,37 @@ export function TriageDashboard({
             const draft = noteDrafts[bp.id] ?? bp.internalNote;
             const isHot = bp.qualification.grade === 'Hot';
             return (
-              <article key={bp.id}>
-                <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 hover:bg-[#F9F8F6] mech-transition">
+              <article
+                key={bp.id}
+                className="overflow-hidden rounded-[22px] border border-[#E6EBEB] bg-white transition-shadow duration-200 hover:shadow-[0_10px_28px_rgba(20,25,26,0.05)]"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5">
                   <div className="min-w-[240px] flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[12px] font-semibold text-[#00288E] tabular-nums">
+                      <span className="font-mono text-[12px] font-semibold text-[#0B555B] tabular-nums">
                         {bp.id}
                       </span>
                       <span
-                        className={`rounded-[4px] border px-2 py-0.5 text-[11px] font-semibold ${STATUS_STYLES[bp.status]}`}
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${STATUS_STYLES[bp.status]}`}
                       >
                         {bp.status}
                       </span>
                       <span
-                        className={`rounded-[4px] border px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${
-                          isHot
-                            ? 'border-[#AC3400]/30 bg-[#FFEDE8] text-[#AC3400]'
-                            : 'border-[#D6D3CD] bg-[#F3F1ED] text-[#57534E]'
+                        className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${
+                          isHot ? 'bg-[#F6ECD4] text-[#8F6309]' : 'bg-[#F3F5F5] text-[#5C6669]'
                         }`}
                       >
                         Score {bp.qualification.score} ({bp.qualification.grade})
                       </span>
                     </div>
 
-                    <h2 className="mt-1.5 font-display text-[16px] font-semibold text-[#1C1917]">
+                    <h2 className="mt-1.5 font-display text-[17px] font-bold text-[#14191A]">
                       {bp.lead.fullName}
                       {bp.lead.company && (
-                        <span className="font-normal text-[#57534E]"> · {bp.lead.company}</span>
+                        <span className="font-medium text-[#5C6669]"> · {bp.lead.company}</span>
                       )}
                     </h2>
-                    <p className="mt-0.5 text-[13px] text-[#57534E]">
+                    <p className="mt-0.5 text-[13px] text-[#5C6669]">
                       {bp.estimate.pillar.name} · {bp.lead.industry} ·{' '}
                       <span className="font-mono text-[12px] tabular-nums">
                         {formatDate(bp.createdAt)}
@@ -271,10 +272,10 @@ export function TriageDashboard({
 
                   <div className="flex flex-wrap items-center gap-4">
                     <div className="text-right">
-                      <div className="font-mono text-[14px] font-semibold text-[#1C1917] tabular-nums">
+                      <div className="font-display text-[16px] font-bold text-[#14191A] tabular-nums">
                         {formatRange(bp.estimate, currency)}
                       </div>
-                      <div className="font-mono text-[12px] text-[#57534E] tabular-nums">
+                      <div className="font-mono text-[11px] text-[#7A8487] tabular-nums">
                         {bp.estimate.estimatedWeeks}w · {bp.estimate.selectedModules.length} modules
                       </div>
                     </div>
@@ -282,10 +283,10 @@ export function TriageDashboard({
                     <button
                       type="button"
                       onClick={() => setExpandedId(expanded ? null : bp.id)}
-                      className={`mech-transition inline-flex items-center gap-1 rounded-[4px] border px-3 py-1.5 text-[12px] font-medium ${
+                      className={`inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
                         expanded
-                          ? 'border-[#00288E] bg-[#EFF4FF] text-[#00288E]'
-                          : 'border-[#78716C] bg-white text-[#1C1917] hover:border-[#1C1917]'
+                          ? 'border-[#0B555B] bg-[#0B555B] text-white'
+                          : 'border-[#DCE3E3] bg-[#F7F9F9] text-[#14191A] hover:border-[#0B555B]'
                       }`}
                       aria-expanded={expanded}
                     >
@@ -300,30 +301,30 @@ export function TriageDashboard({
                 </div>
 
                 {expanded && (
-                  <div className="border-t border-[#D6D3CD] bg-[#F3F1ED] px-5 py-5">
+                  <div className="animate-panel-fade border-t border-[#E6EBEB] bg-[#F4F6F6] px-5 py-5 sm:px-6">
                     <div className="grid gap-6 lg:grid-cols-12">
                       <div className="space-y-4 lg:col-span-7">
                         <div>
-                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
+                          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#5C6669]">
                             Client Brief
                           </p>
-                          <p className="mt-1 text-[14px] leading-[1.55] text-[#1C1917]">
+                          <p className="mt-1 text-[14px] leading-[1.6] text-[#14191A]">
                             {bp.lead.message || 'No additional notes provided.'}
                           </p>
-                          <p className="mt-1 font-mono text-[12px] text-[#57534E]">
+                          <p className="mt-1 font-mono text-[12px] text-[#0B555B]">
                             Contact: {bp.lead.email}
                           </p>
                         </div>
 
                         <div>
-                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
+                          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#5C6669]">
                             Suggested Stack
                           </p>
                           <div className="mt-1.5 flex flex-wrap gap-1.5">
                             {bp.estimate.recommendedStack.map((tech) => (
                               <span
                                 key={tech}
-                                className="rounded-[4px] border border-[#D6D3CD] bg-white px-2 py-0.5 font-mono text-[11px] text-[#1C1917]"
+                                className="rounded-full border border-[#DCE3E3] bg-white px-2.5 py-0.5 font-mono text-[11px] text-[#14191A]"
                               >
                                 {tech}
                               </span>
@@ -332,14 +333,14 @@ export function TriageDashboard({
                         </div>
 
                         <div>
-                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
+                          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#5C6669]">
                             Qualification Signals
                           </p>
                           <div className="mt-1.5 flex flex-wrap gap-1.5">
                             {bp.qualification.factors.map((f) => (
                               <span
                                 key={f}
-                                className="rounded-[4px] border border-[#15803D]/25 bg-[#DCFCE7] px-2 py-0.5 text-[12px] text-[#14532D]"
+                                className="rounded-full bg-[#E8F1F1] px-2.5 py-0.5 text-[12px] font-medium text-[#0B555B]"
                               >
                                 {f}
                               </span>
@@ -352,7 +353,7 @@ export function TriageDashboard({
                         <div>
                           <label
                             htmlFor={`status-${bp.id}`}
-                            className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57534E]"
+                            className="block font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#5C6669]"
                           >
                             Pipeline Status
                           </label>
@@ -363,7 +364,7 @@ export function TriageDashboard({
                             onChange={(e) =>
                               handleStatusChange(bp, e.target.value as BlueprintStatus)
                             }
-                            className="mt-1.5 w-full rounded-[4px] border border-[#78716C] bg-white px-3 py-2 text-[13px] text-[#1C1917] focus:border-[#00288E] focus:outline-none"
+                            className="mt-1.5 w-full rounded-[12px] border border-[#DCE3E3] bg-white px-3.5 py-2 text-[13px] font-medium text-[#14191A] focus:border-[#0B555B] focus:outline-none"
                           >
                             {STATUS_OPTIONS.map((opt) => (
                               <option key={opt} value={opt}>
@@ -376,7 +377,7 @@ export function TriageDashboard({
                         <div>
                           <label
                             htmlFor={`note-${bp.id}`}
-                            className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57534E]"
+                            className="block font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#5C6669]"
                           >
                             Internal Reviewer Note
                           </label>
@@ -388,7 +389,7 @@ export function TriageDashboard({
                               setNoteDrafts((prev) => ({ ...prev, [bp.id]: e.target.value }))
                             }
                             placeholder="Add architect follow-up or technical risk note..."
-                            className="mt-1.5 w-full rounded-[4px] border border-[#78716C] bg-white px-3 py-2 text-[13px] text-[#1C1917] placeholder:text-[#78716C] focus:border-[#00288E] focus:outline-none"
+                            className="mt-1.5 w-full rounded-[12px] border border-[#DCE3E3] bg-white px-3.5 py-2 text-[13px] text-[#14191A] placeholder:text-[#8A9497] focus:border-[#0B555B] focus:outline-none"
                           />
                         </div>
 
@@ -397,7 +398,7 @@ export function TriageDashboard({
                             type="button"
                             disabled={savingId === bp.id}
                             onClick={() => handleSaveNote(bp)}
-                            className="mech-transition inline-flex items-center gap-1.5 rounded-[4px] bg-[#00288E] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#1E40AF] disabled:opacity-60"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[#0B555B] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#073D42] disabled:opacity-60"
                           >
                             <Save className="h-3.5 w-3.5" />
                             <span>Save Note</span>
@@ -411,7 +412,7 @@ export function TriageDashboard({
                                 buildBlueprintMarkdown(bp.estimate, currency, bp),
                               )
                             }
-                            className="mech-transition inline-flex items-center gap-1.5 rounded-[4px] border border-[#78716C] bg-white px-3 py-1.5 text-[12px] font-medium text-[#1C1917] hover:border-[#1C1917]"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE3E3] bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#14191A] hover:border-[#0B555B]"
                           >
                             <Download className="h-3.5 w-3.5" />
                             <span>Export .md</span>
@@ -421,7 +422,7 @@ export function TriageDashboard({
                             type="button"
                             disabled={savingId === bp.id}
                             onClick={() => handleDelete(bp)}
-                            className="mech-transition ml-auto inline-flex items-center gap-1 rounded-[4px] border border-[#BA1A1A]/35 bg-[#FFDAD6]/60 px-2.5 py-1.5 text-[12px] font-medium text-[#93000A] hover:bg-[#FFDAD6] disabled:opacity-60"
+                            className="ml-auto inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-[12px] font-medium text-rose-700 hover:bg-rose-100 disabled:opacity-60"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                             <span>Delete</span>

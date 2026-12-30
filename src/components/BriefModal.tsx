@@ -88,20 +88,20 @@ export function BriefModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/55 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#14191A]/55 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="brief-modal-title"
     >
-      <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[6px] border border-[#78716C] bg-[#FFFFFF]">
-        <div className="flex items-center justify-between border-b border-[#D6D3CD] bg-[#F3F1ED] px-6 py-3.5">
-          <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#00288E]">
+      <div className="animate-modal-pop relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[24px] bg-white shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#E6EBEB] bg-[#F4F6F6] px-6 py-4">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0B555B]">
             {createdRecord ? 'Blueprint Confirmed' : 'Submit Structured Blueprint'}
           </span>
           <button
             type="button"
             onClick={handleClose}
-            className="rounded-[4px] p-1 text-[#57534E] hover:bg-[#ECE9E3] hover:text-[#1C1917]"
+            className="rounded-full p-1.5 text-[#5C6669] hover:bg-white hover:text-[#14191A]"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
@@ -113,14 +113,14 @@ export function BriefModal({
             <>
               <h2
                 id="brief-modal-title"
-                className="font-display text-[22px] font-semibold text-[#1C1917]"
+                className="font-display text-[22px] font-bold text-[#14191A]"
               >
-                Attach client context &amp; route to engineering
+                Attach client context &amp; notify Cynbit
               </h2>
-              <p className="mt-1.5 text-[13px] text-[#57534E]">
-                Includes <span className="font-medium text-[#1C1917]">{estimate.pillar.shortName}</span>,{' '}
+              <p className="mt-1.5 text-[13px] text-[#5C6669]">
+                Includes <span className="font-semibold text-[#14191A]">{estimate.pillar.shortName}</span>,{' '}
                 {estimate.selectedModules.length} module(s), and{' '}
-                <span className="font-mono font-medium text-[#1C1917] tabular-nums">
+                <span className="font-mono font-semibold text-[#0B555B] tabular-nums">
                   {formatRange(estimate, currency)}
                 </span>
                 .
@@ -129,7 +129,7 @@ export function BriefModal({
               <form onSubmit={handleSubmit} className="mt-5 space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="lead-name" className="block text-[12px] font-medium text-[#1C1917]">
+                    <label htmlFor="lead-name" className="block text-[12px] font-semibold text-[#14191A]">
                       Full Name *
                     </label>
                     <input
@@ -140,11 +140,11 @@ export function BriefModal({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Priya Sharma"
-                      className="mt-1.5 w-full rounded-[4px] border border-[#D6D3CD] bg-[#F9F8F6] px-3 py-2 text-[14px] text-[#1C1917] placeholder:text-[#78716C] focus:border-[#00288E] focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-[12px] border border-[#DCE3E3] bg-[#F7F9F9] px-3.5 py-2.5 text-[14px] text-[#14191A] placeholder:text-[#8A9497] focus:border-[#0B555B] focus:bg-white focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="lead-email" className="block text-[12px] font-medium text-[#1C1917]">
+                    <label htmlFor="lead-email" className="block text-[12px] font-semibold text-[#14191A]">
                       Work Email *
                     </label>
                     <input
@@ -154,14 +154,14 @@ export function BriefModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="priya@company.com"
-                      className="mt-1.5 w-full rounded-[4px] border border-[#D6D3CD] bg-[#F9F8F6] px-3 py-2 text-[14px] text-[#1C1917] placeholder:text-[#78716C] focus:border-[#00288E] focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-[12px] border border-[#DCE3E3] bg-[#F7F9F9] px-3.5 py-2.5 text-[14px] text-[#14191A] placeholder:text-[#8A9497] focus:border-[#0B555B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="lead-company" className="block text-[12px] font-medium text-[#1C1917]">
+                    <label htmlFor="lead-company" className="block text-[12px] font-semibold text-[#14191A]">
                       Company / Organization
                     </label>
                     <input
@@ -170,11 +170,11 @@ export function BriefModal({
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Acme Systems"
-                      className="mt-1.5 w-full rounded-[4px] border border-[#D6D3CD] bg-[#F9F8F6] px-3 py-2 text-[14px] text-[#1C1917] placeholder:text-[#78716C] focus:border-[#00288E] focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-[12px] border border-[#DCE3E3] bg-[#F7F9F9] px-3.5 py-2.5 text-[14px] text-[#14191A] placeholder:text-[#8A9497] focus:border-[#0B555B] focus:bg-white focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="lead-industry" className="block text-[12px] font-medium text-[#1C1917]">
+                    <label htmlFor="lead-industry" className="block text-[12px] font-semibold text-[#14191A]">
                       Industry *
                     </label>
                     <select
@@ -182,7 +182,7 @@ export function BriefModal({
                       required
                       value={industry}
                       onChange={(e) => setIndustry(e.target.value)}
-                      className="mt-1.5 w-full rounded-[4px] border border-[#D6D3CD] bg-[#F9F8F6] px-3 py-2 text-[14px] text-[#1C1917] focus:border-[#00288E] focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-[12px] border border-[#DCE3E3] bg-[#F7F9F9] px-3.5 py-2.5 text-[14px] text-[#14191A] focus:border-[#0B555B] focus:bg-white focus:outline-none"
                     >
                       {industries.map((ind) => (
                         <option key={ind} value={ind}>
@@ -194,7 +194,7 @@ export function BriefModal({
                 </div>
 
                 <div>
-                  <label htmlFor="lead-message" className="block text-[12px] font-medium text-[#1C1917]">
+                  <label htmlFor="lead-message" className="block text-[12px] font-semibold text-[#14191A]">
                     Key Goal or Technical Bottleneck
                   </label>
                   <textarea
@@ -203,28 +203,28 @@ export function BriefModal({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Describe the core workflow, target users, or integration constraints..."
-                    className="mt-1.5 w-full rounded-[4px] border border-[#D6D3CD] bg-[#F9F8F6] px-3 py-2 text-[14px] text-[#1C1917] placeholder:text-[#78716C] focus:border-[#00288E] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#DCE3E3] bg-[#F7F9F9] px-3.5 py-2.5 text-[14px] text-[#14191A] placeholder:text-[#8A9497] focus:border-[#0B555B] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 {error && (
-                  <div className="rounded-[4px] border border-[#BA1A1A]/30 bg-[#FFDAD6] px-3 py-2 text-[13px] text-[#93000A]">
+                  <div className="rounded-[12px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[13px] text-rose-800">
                     {error}
                   </div>
                 )}
 
-                <div className="flex items-center justify-end gap-2.5 border-t border-[#ECE9E3] pt-4">
+                <div className="flex items-center justify-end gap-2.5 border-t border-[#EEF1F1] pt-4">
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="rounded-[4px] border border-[#D6D3CD] bg-white px-4 py-2 text-[13px] font-medium text-[#57534E] hover:border-[#78716C] hover:text-[#1C1917]"
+                    className="rounded-full border border-[#DCE3E3] px-4 py-2 text-[13px] font-medium text-[#5C6669] hover:text-[#14191A]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="mech-transition inline-flex items-center gap-2 rounded-[4px] bg-[#00288E] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#1E40AF] disabled:opacity-60"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#0B555B] px-5 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-[#073D42] disabled:opacity-60"
                   >
                     {submitting ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -239,50 +239,50 @@ export function BriefModal({
           ) : (
             <div className="space-y-5">
               <div className="flex items-start gap-3">
-                <span className="rounded-[4px] bg-[#DCFCE7] p-2 text-[#15803D]">
+                <span className="rounded-full bg-[#E8F1F1] p-2.5 text-[#0B555B]">
                   <CheckCircle2 className="h-5 w-5" />
                 </span>
                 <div>
                   <h2
                     id="brief-modal-title"
-                    className="font-display text-[20px] font-semibold text-[#1C1917]"
+                    className="font-display text-[20px] font-bold text-[#14191A]"
                   >
                     Blueprint saved to engineering triage
                   </h2>
-                  <p className="mt-0.5 text-[13px] text-[#57534E]">
+                  <p className="mt-0.5 text-[13px] text-[#5C6669]">
                     Standard 24-hour architecture review SLA via opportunities@cynbit.in.
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 divide-x divide-[#D6D3CD] rounded-[4px] border border-[#D6D3CD] bg-[#F3F1ED]">
-                <div className="p-3.5">
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#57534E]">
+              <div className="grid grid-cols-2 gap-3 rounded-[16px] bg-[#F4F6F6] p-4">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#5C6669]">
                     Tracking ID
                   </p>
-                  <p className="mt-1 font-mono text-[15px] font-semibold text-[#00288E] tabular-nums">
+                  <p className="mt-1 font-mono text-[15px] font-semibold text-[#0B555B] tabular-nums">
                     {createdRecord.id}
                   </p>
                 </div>
-                <div className="p-3.5">
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#57534E]">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#5C6669]">
                     Lead Score
                   </p>
-                  <p className="mt-1 font-mono text-[15px] font-semibold text-[#1C1917] tabular-nums">
+                  <p className="mt-1 font-mono text-[15px] font-semibold text-[#14191A] tabular-nums">
                     {createdRecord.qualification.score}/100 ({createdRecord.qualification.grade})
                   </p>
                 </div>
               </div>
 
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#57534E]">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#5C6669]">
                   Qualification Signals
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {createdRecord.qualification.factors.map((factor) => (
                     <span
                       key={factor}
-                      className="rounded-[4px] border border-[#15803D]/25 bg-[#DCFCE7] px-2 py-0.5 text-[12px] text-[#14532D]"
+                      className="rounded-full bg-[#E8F1F1] px-2.5 py-0.5 text-[12px] font-medium text-[#0B555B]"
                     >
                       {factor}
                     </span>
@@ -294,7 +294,7 @@ export function BriefModal({
                 <button
                   type="button"
                   onClick={handleDownloadMarkdown}
-                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#78716C] bg-white px-3 py-1.5 text-[12px] font-medium text-[#1C1917] hover:border-[#1C1917]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE3E3] bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#14191A] hover:border-[#0B555B]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Markdown (.md)</span>
@@ -302,7 +302,7 @@ export function BriefModal({
                 <button
                   type="button"
                   onClick={handleDownloadJson}
-                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#78716C] bg-white px-3 py-1.5 text-[12px] font-medium text-[#1C1917] hover:border-[#1C1917]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE3E3] bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#14191A] hover:border-[#0B555B]"
                 >
                   <FileJson className="h-3.5 w-3.5" />
                   <span>JSON Payload</span>
@@ -310,18 +310,18 @@ export function BriefModal({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#78716C] bg-white px-3 py-1.5 text-[12px] font-medium text-[#1C1917] hover:border-[#1C1917]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE3E3] bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#14191A] hover:border-[#0B555B]"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Print Summary</span>
                 </button>
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 border-t border-[#ECE9E3] pt-4">
+              <div className="flex items-center justify-end gap-2.5 border-t border-[#EEF1F1] pt-4">
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="rounded-[4px] border border-[#D6D3CD] bg-white px-4 py-2 text-[13px] font-medium text-[#57534E] hover:text-[#1C1917]"
+                  className="rounded-full border border-[#DCE3E3] px-4 py-2 text-[13px] font-medium text-[#5C6669] hover:text-[#14191A]"
                 >
                   Close
                 </button>
@@ -331,7 +331,7 @@ export function BriefModal({
                     handleClose();
                     onOpenTriage();
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#00288E] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#1E40AF]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0B555B] px-4 py-2 text-[13px] font-bold text-white hover:bg-[#073D42]"
                 >
                   <ClipboardList className="h-4 w-4" />
                   <span>Inspect in Triage</span>
