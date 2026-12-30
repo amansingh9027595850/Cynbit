@@ -175,6 +175,7 @@ export default function App() {
             onToggleModule={handleToggleModule}
             onSelectTier={handleSelectTier}
             onSelectPace={handleSelectPace}
+            onApplyPreset={setScope}
           />
           <div>
             <EstimatePanel
