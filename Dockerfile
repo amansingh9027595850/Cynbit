@@ -14,3 +14,4 @@ COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/dist-server ./dist-server
 EXPOSE 3001
 CMD ["npm", "start"]
+

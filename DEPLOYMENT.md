@@ -33,3 +33,4 @@ Open:
 - `<your-live-url>/scope` — Interactive Scope Builder
 - `<your-live-url>/triage` — Engineering Triage Dashboard
 - `<your-live-url>/api/health` — Should return `"status": "ok"` and `"mongodb": { "connected": true }`
+
