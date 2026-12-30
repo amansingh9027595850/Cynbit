@@ -8,6 +8,7 @@ import { EstimatePanel } from './components/EstimatePanel';
 import { Footer } from './components/Footer';
 import { PageShell, Reveal } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
+import { NewsletterModal } from './components/NewsletterModal';
 import { ScopeBuilder } from './components/ScopeBuilder';
 import { TriageDashboard } from './components/TriageDashboard';
 import { api } from './lib/api';
@@ -54,6 +55,7 @@ export default function App() {
   const [loadingBlueprints, setLoadingBlueprints] = useState(false);
   const [bootstrapError, setBootstrapError] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [newsletterOpen, setNewsletterOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -193,6 +195,7 @@ export default function App() {
         currency={currency}
         onChangeCurrency={setCurrency}
         blueprintCount={blueprints.length}
+        onOpenNewsletter={() => setNewsletterOpen(true)}
       />
 
       <main className="flex-1">
@@ -287,7 +290,12 @@ export default function App() {
         />
       )}
 
-      <Footer />
+      <NewsletterModal
+        open={newsletterOpen}
+        onClose={() => setNewsletterOpen(false)}
+      />
+
+      <Footer onOpenNewsletter={() => setNewsletterOpen(true)} />
     </div>
   );
 }

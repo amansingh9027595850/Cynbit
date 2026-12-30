@@ -28,6 +28,7 @@ interface NavbarProps {
   currency: CurrencyCode;
   onChangeCurrency: (currency: CurrencyCode) => void;
   blueprintCount: number;
+  onOpenNewsletter: () => void;
 }
 
 const COMPANY_ITEMS: DropdownItem[] = [
@@ -48,7 +49,12 @@ const BITELEVATE_ITEMS: DropdownItem[] = [
   { to: '/careers', label: 'Apply Now', desc: 'Start your engineering sprint.', icon: Briefcase },
 ];
 
-export function Navbar({ currency, onChangeCurrency, blueprintCount }: NavbarProps) {
+export function Navbar({
+  currency,
+  onChangeCurrency,
+  blueprintCount,
+  onOpenNewsletter,
+}: NavbarProps) {
   const { pathname } = useLocation();
   const [openMenu, setOpenMenu] = useState<'company' | 'expertise' | 'bitelevate' | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -216,12 +222,13 @@ export function Navbar({ currency, onChangeCurrency, blueprintCount }: NavbarPro
             ))}
           </div>
 
-          <Link
-            to="/careers"
+          <button
+            type="button"
+            onClick={onOpenNewsletter}
             className="hidden rounded-full bg-[#0B555B] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#073D42] sm:inline-flex"
           >
             Join Us
-          </Link>
+          </button>
 
           <button
             type="button"
