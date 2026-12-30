@@ -1,4 +1,4 @@
-import { ArrowDownRight, Cpu, ShieldCheck, Sparkles, Timer } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 
 interface HeroProps {
   onJumpToBuilder: () => void;
@@ -7,79 +7,44 @@ interface HeroProps {
 
 export function Hero({ onJumpToBuilder, onOpenTriage }: HeroProps) {
   return (
-    <section className="no-print relative overflow-hidden border-b border-slate-800/70 blueprint-grid">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-200">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Conversion &amp; Architecture Upgrade Prototype for cynbit.in</span>
+    <section className="no-print border-b border-[#D6D3CD] bg-[#F3F1ED] drafting-grid">
+      <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10 lg:py-12">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div className="max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-[#57534E]">
+              <span className="inline-block h-2 w-2 rounded-full bg-[#00288E]" aria-hidden="true" />
+              <span className="font-medium text-[#00288E]">SPECIFICATION ENGINE v1.0</span>
+              <span className="text-[#D6D3CD]">|</span>
+              <span>cynbit.in · Jaipur, IN</span>
             </div>
 
-            <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
-              Turn vague inquiries into{' '}
-              <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">
-                scoped engineering blueprints
-              </span>
-              .
+            <h1 className="mt-3 font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#1C1917] sm:text-[40px]">
+              Turn vague inquiries into scoped engineering blueprints.
             </h1>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Instead of forcing visitors into a blank &ldquo;Project Message&rdquo; box, Cynbit&rsquo;s
-              interactive Blueprint Engine scopes requirements in real time, generates transparent
-              USD/INR estimates, recommends the right architecture &amp; product synergies (Revio,
-              TenantEase, Studio), and routes qualified leads straight to the engineering triage board.
+            <p className="mt-3 max-w-2xl text-[15px] leading-[1.55] text-[#57534E]">
+              Replace blank contact forms with an honest USD/INR investment range, sprint delivery
+              roadmap, recommended stack, and Cynbit ecosystem synergy match—computed server-side
+              and routed straight to engineering triage.
             </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={onJumpToBuilder}
-                className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.28)] transition hover:bg-cyan-300"
-              >
-                <span>Build a Project Scope</span>
-                <ArrowDownRight className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={onOpenTriage}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-violet-400/50 hover:text-white"
-              >
-                <span>Inspect Engineering Triage</span>
-              </button>
-            </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
-            {[
-              {
-                icon: Timer,
-                title: 'Instant Cost & Timeline',
-                desc: 'Dynamic USD/INR ranges calculated server-side from real scope inputs.',
-              },
-              {
-                icon: Cpu,
-                title: 'Product Synergy Matching',
-                desc: 'Auto-pairs client scopes with Revio, TenantEase, Studio, or BitElevate.',
-              },
-              {
-                icon: ShieldCheck,
-                title: 'Scored Triage Pipeline',
-                desc: 'Structured REST persistence with automated 0–100 lead qualification scoring.',
-              },
-            ].map((card) => (
-              <div key={card.title} className="glass-panel rounded-xl p-4">
-                <div className="flex items-start gap-3">
-                  <div className="mt-0.5 rounded-lg bg-slate-800/90 p-2 text-cyan-300">
-                    <card.icon className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h2 className="font-display text-sm font-semibold text-white">{card.title}</h2>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{card.desc}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onJumpToBuilder}
+              className="mech-transition inline-flex items-center gap-1.5 rounded-[4px] bg-[#00288E] px-4 py-2.5 text-[14px] font-medium text-white hover:bg-[#1E40AF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00288E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3F1ED]"
+            >
+              <span>Configure Scope</span>
+              <ArrowDownRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onOpenTriage}
+              className="mech-transition inline-flex items-center gap-1.5 rounded-[4px] border border-[#78716C] bg-white px-4 py-2.5 text-[14px] font-medium text-[#1C1917] hover:border-[#1C1917] hover:bg-[#F9F8F6]"
+            >
+              <span>View Triage Ledger</span>
+            </button>
           </div>
         </div>
       </div>

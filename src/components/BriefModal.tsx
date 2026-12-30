@@ -1,8 +1,8 @@
 import {
   CheckCircle2,
+  ClipboardList,
   Download,
   FileJson,
-  LayoutDashboard,
   Loader2,
   Printer,
   Send,
@@ -88,240 +88,258 @@ export function BriefModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/55 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="brief-modal-title"
     >
-      <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0b101d] p-6 shadow-2xl">
-        <button
-          type="button"
-          onClick={handleClose}
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
-          aria-label="Close modal"
-        >
-          <X className="h-5 w-5" />
-        </button>
+      <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[6px] border border-[#78716C] bg-[#FFFFFF]">
+        <div className="flex items-center justify-between border-b border-[#D6D3CD] bg-[#F3F1ED] px-6 py-3.5">
+          <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#00288E]">
+            {createdRecord ? 'Blueprint Confirmed' : 'Submit Structured Blueprint'}
+          </span>
+          <button
+            type="button"
+            onClick={handleClose}
+            className="rounded-[4px] p-1 text-[#57534E] hover:bg-[#ECE9E3] hover:text-[#1C1917]"
+            aria-label="Close modal"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
 
-        {!createdRecord ? (
-          <>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-cyan-300">
-              Submit Structured Blueprint
-            </span>
-            <h2 id="brief-modal-title" className="mt-1 font-display text-xl font-bold text-white">
-              Lock in your scope &amp; notify Cynbit
-            </h2>
-            <p className="mt-1.5 text-xs text-slate-400">
-              Your selected track ({estimate.pillar.shortName}), {estimate.selectedModules.length}{' '}
-              module(s), and estimate ({formatRange(estimate, currency)}) are automatically attached.
-            </p>
+        <div className="p-6">
+          {!createdRecord ? (
+            <>
+              <h2
+                id="brief-modal-title"
+                className="font-display text-[22px] font-semibold text-[#1C1917]"
+              >
+                Attach client context &amp; route to engineering
+              </h2>
+              <p className="mt-1.5 text-[13px] text-[#57534E]">
+                Includes <span className="font-medium text-[#1C1917]">{estimate.pillar.shortName}</span>,{' '}
+                {estimate.selectedModules.length} module(s), and{' '}
+                <span className="font-mono font-medium text-[#1C1917] tabular-nums">
+                  {formatRange(estimate, currency)}
+                </span>
+                .
+              </p>
 
-            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="lead-name" className="block text-[12px] font-medium text-[#1C1917]">
+                      Full Name *
+                    </label>
+                    <input
+                      id="lead-name"
+                      type="text"
+                      required
+                      minLength={2}
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Priya Sharma"
+                      className="mt-1.5 w-full rounded-[4px] border border-[#D6D3CD] bg-[#F9F8F6] px-3 py-2 text-[14px] text-[#1C1917] placeholder:text-[#78716C] focus:border-[#00288E] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="lead-email" className="block text-[12px] font-medium text-[#1C1917]">
+                      Work Email *
+                    </label>
+                    <input
+                      id="lead-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="priya@company.com"
+                      className="mt-1.5 w-full rounded-[4px] border border-[#D6D3CD] bg-[#F9F8F6] px-3 py-2 text-[14px] text-[#1C1917] placeholder:text-[#78716C] focus:border-[#00288E] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="lead-company" className="block text-[12px] font-medium text-[#1C1917]">
+                      Company / Organization
+                    </label>
+                    <input
+                      id="lead-company"
+                      type="text"
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
+                      placeholder="Acme Systems"
+                      className="mt-1.5 w-full rounded-[4px] border border-[#D6D3CD] bg-[#F9F8F6] px-3 py-2 text-[14px] text-[#1C1917] placeholder:text-[#78716C] focus:border-[#00288E] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="lead-industry" className="block text-[12px] font-medium text-[#1C1917]">
+                      Industry *
+                    </label>
+                    <select
+                      id="lead-industry"
+                      required
+                      value={industry}
+                      onChange={(e) => setIndustry(e.target.value)}
+                      className="mt-1.5 w-full rounded-[4px] border border-[#D6D3CD] bg-[#F9F8F6] px-3 py-2 text-[14px] text-[#1C1917] focus:border-[#00288E] focus:bg-white focus:outline-none"
+                    >
+                      {industries.map((ind) => (
+                        <option key={ind} value={ind}>
+                          {ind}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
                 <div>
-                  <label htmlFor="lead-name" className="block text-xs font-medium text-slate-300">
-                    Full Name *
+                  <label htmlFor="lead-message" className="block text-[12px] font-medium text-[#1C1917]">
+                    Key Goal or Technical Bottleneck
                   </label>
-                  <input
-                    id="lead-name"
-                    type="text"
-                    required
-                    minLength={2}
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Priya Sharma"
-                    className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                  <textarea
+                    id="lead-message"
+                    rows={3}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Describe the core workflow, target users, or integration constraints..."
+                    className="mt-1.5 w-full rounded-[4px] border border-[#D6D3CD] bg-[#F9F8F6] px-3 py-2 text-[14px] text-[#1C1917] placeholder:text-[#78716C] focus:border-[#00288E] focus:bg-white focus:outline-none"
                   />
                 </div>
+
+                {error && (
+                  <div className="rounded-[4px] border border-[#BA1A1A]/30 bg-[#FFDAD6] px-3 py-2 text-[13px] text-[#93000A]">
+                    {error}
+                  </div>
+                )}
+
+                <div className="flex items-center justify-end gap-2.5 border-t border-[#ECE9E3] pt-4">
+                  <button
+                    type="button"
+                    onClick={handleClose}
+                    className="rounded-[4px] border border-[#D6D3CD] bg-white px-4 py-2 text-[13px] font-medium text-[#57534E] hover:border-[#78716C] hover:text-[#1C1917]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="mech-transition inline-flex items-center gap-2 rounded-[4px] bg-[#00288E] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#1E40AF] disabled:opacity-60"
+                  >
+                    {submitting ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Send className="h-4 w-4" />
+                    )}
+                    <span>{submitting ? 'Saving...' : 'Submit Blueprint'}</span>
+                  </button>
+                </div>
+              </form>
+            </>
+          ) : (
+            <div className="space-y-5">
+              <div className="flex items-start gap-3">
+                <span className="rounded-[4px] bg-[#DCFCE7] p-2 text-[#15803D]">
+                  <CheckCircle2 className="h-5 w-5" />
+                </span>
                 <div>
-                  <label htmlFor="lead-email" className="block text-xs font-medium text-slate-300">
-                    Work Email *
-                  </label>
-                  <input
-                    id="lead-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="priya@company.com"
-                    className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
-                  />
+                  <h2
+                    id="brief-modal-title"
+                    className="font-display text-[20px] font-semibold text-[#1C1917]"
+                  >
+                    Blueprint saved to engineering triage
+                  </h2>
+                  <p className="mt-0.5 text-[13px] text-[#57534E]">
+                    Standard 24-hour architecture review SLA via opportunities@cynbit.in.
+                  </p>
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="lead-company" className="block text-xs font-medium text-slate-300">
-                    Company / Organization
-                  </label>
-                  <input
-                    id="lead-company"
-                    type="text"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Acme Systems"
-                    className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
-                  />
+              <div className="grid grid-cols-2 divide-x divide-[#D6D3CD] rounded-[4px] border border-[#D6D3CD] bg-[#F3F1ED]">
+                <div className="p-3.5">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#57534E]">
+                    Tracking ID
+                  </p>
+                  <p className="mt-1 font-mono text-[15px] font-semibold text-[#00288E] tabular-nums">
+                    {createdRecord.id}
+                  </p>
                 </div>
-                <div>
-                  <label htmlFor="lead-industry" className="block text-xs font-medium text-slate-300">
-                    Industry *
-                  </label>
-                  <select
-                    id="lead-industry"
-                    required
-                    value={industry}
-                    onChange={(e) => setIndustry(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
-                  >
-                    {industries.map((ind) => (
-                      <option key={ind} value={ind}>
-                        {ind}
-                      </option>
-                    ))}
-                  </select>
+                <div className="p-3.5">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#57534E]">
+                    Lead Score
+                  </p>
+                  <p className="mt-1 font-mono text-[15px] font-semibold text-[#1C1917] tabular-nums">
+                    {createdRecord.qualification.score}/100 ({createdRecord.qualification.grade})
+                  </p>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="lead-message" className="block text-xs font-medium text-slate-300">
-                  Key Goal or Technical Bottleneck
-                </label>
-                <textarea
-                  id="lead-message"
-                  rows={3}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Describe the core workflow, target users, or integration constraints..."
-                  className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
-                />
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#57534E]">
+                  Qualification Signals
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {createdRecord.qualification.factors.map((factor) => (
+                    <span
+                      key={factor}
+                      className="rounded-[4px] border border-[#15803D]/25 bg-[#DCFCE7] px-2 py-0.5 text-[12px] text-[#14532D]"
+                    >
+                      {factor}
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              {error && (
-                <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200">
-                  {error}
-                </div>
-              )}
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={handleDownloadMarkdown}
+                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#78716C] bg-white px-3 py-1.5 text-[12px] font-medium text-[#1C1917] hover:border-[#1C1917]"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Markdown (.md)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadJson}
+                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#78716C] bg-white px-3 py-1.5 text-[12px] font-medium text-[#1C1917] hover:border-[#1C1917]"
+                >
+                  <FileJson className="h-3.5 w-3.5" />
+                  <span>JSON Payload</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#78716C] bg-white px-3 py-1.5 text-[12px] font-medium text-[#1C1917] hover:border-[#1C1917]"
+                >
+                  <Printer className="h-3.5 w-3.5" />
+                  <span>Print Summary</span>
+                </button>
+              </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-2">
+              <div className="flex items-center justify-end gap-2.5 border-t border-[#ECE9E3] pt-4">
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-medium text-slate-300 transition hover:text-white"
+                  className="rounded-[4px] border border-[#D6D3CD] bg-white px-4 py-2 text-[13px] font-medium text-[#57534E] hover:text-[#1C1917]"
                 >
-                  Cancel
+                  Close
                 </button>
                 <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:opacity-60"
+                  type="button"
+                  onClick={() => {
+                    handleClose();
+                    onOpenTriage();
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#00288E] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#1E40AF]"
                 >
-                  {submitting ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Send className="h-4 w-4" />
-                  )}
-                  <span>{submitting ? 'Saving Blueprint...' : 'Submit Blueprint'}</span>
+                  <ClipboardList className="h-4 w-4" />
+                  <span>Inspect in Triage</span>
                 </button>
               </div>
-            </form>
-          </>
-        ) : (
-          <div className="space-y-5">
-            <div className="flex items-start gap-3">
-              <div className="rounded-xl bg-emerald-500/15 p-2.5 text-emerald-300">
-                <CheckCircle2 className="h-6 w-6" />
-              </div>
-              <div>
-                <h2 id="brief-modal-title" className="font-display text-xl font-bold text-white">
-                  Blueprint Saved &amp; Routed
-                </h2>
-                <p className="mt-1 text-xs text-slate-400">
-                  Persisted to the backend triage store with standard 24-hour engineering response SLA.
-                </p>
-              </div>
             </div>
-
-            <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <div>
-                <p className="text-[11px] text-slate-400">Tracking ID</p>
-                <p className="mt-0.5 font-mono text-sm font-semibold text-cyan-300">
-                  {createdRecord.id}
-                </p>
-              </div>
-              <div>
-                <p className="text-[11px] text-slate-400">Automated Lead Score</p>
-                <p className="mt-0.5 font-mono text-sm font-semibold text-white">
-                  {createdRecord.qualification.score}/100 ({createdRecord.qualification.grade})
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                Qualification Signals Detected
-              </p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {createdRecord.qualification.factors.map((factor) => (
-                  <span
-                    key={factor}
-                    className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] text-emerald-200"
-                  >
-                    {factor}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={handleDownloadMarkdown}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/50"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Markdown (.md)</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadJson}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/50"
-              >
-                <FileJson className="h-3.5 w-3.5" />
-                <span>JSON Payload</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/50"
-              >
-                <Printer className="h-3.5 w-3.5" />
-                <span>Print Summary</span>
-              </button>
-            </div>
-
-            <div className="flex items-center justify-end gap-2.5 border-t border-slate-800 pt-4">
-              <button
-                type="button"
-                onClick={handleClose}
-                className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:text-white"
-              >
-                Done
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  handleClose();
-                  onOpenTriage();
-                }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-violet-400 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-violet-300"
-              >
-                <LayoutDashboard className="h-3.5 w-3.5" />
-                <span>View in Engineering Triage</span>
-              </button>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

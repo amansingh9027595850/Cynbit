@@ -133,7 +133,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-[#F9F8F6] text-[#1C1917]">
       <Navbar
         activeView={activeView}
         onChangeView={setActiveView}
@@ -145,25 +145,25 @@ export default function App() {
       <main className="flex-1">
         {bootstrapError ? (
           <div className="mx-auto max-w-xl px-4 py-20 text-center">
-            <div className="glass-panel rounded-2xl p-8">
-              <AlertTriangle className="mx-auto h-8 w-8 text-amber-300" />
-              <h1 className="mt-4 font-display text-xl font-bold text-white">
-                Backend API Unreachable
+            <div className="spec-card p-8">
+              <AlertTriangle className="mx-auto h-7 w-7 text-[#AC3400]" />
+              <h1 className="mt-4 font-display text-[20px] font-semibold text-[#1C1917]">
+                Backend API unreachable
               </h1>
-              <p className="mt-2 text-sm text-slate-400">{bootstrapError}</p>
+              <p className="mt-2 text-[14px] text-[#57534E]">{bootstrapError}</p>
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="mt-5 rounded-xl bg-cyan-400 px-5 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-300"
+                className="mt-5 rounded-[4px] bg-[#00288E] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#1E40AF]"
               >
                 Retry Connection
               </button>
             </div>
           </div>
         ) : !catalog ? (
-          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-slate-400">
-            <Loader2 className="h-7 w-7 animate-spin text-cyan-400" />
-            <p className="text-sm">Loading Cynbit Blueprint Engine...</p>
+          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-[#57534E]">
+            <Loader2 className="h-6 w-6 animate-spin text-[#00288E]" />
+            <p className="font-mono text-[13px]">Loading Cynbit Blueprint Engine...</p>
           </div>
         ) : activeView === 'scoper' ? (
           <>
@@ -173,10 +173,10 @@ export default function App() {
             />
             <div
               ref={builderRef}
-              className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"
+              className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10"
             >
-              <div className="grid gap-8 lg:grid-cols-12">
-                <div className="lg:col-span-7 xl:col-span-8">
+              <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8">
+                <div>
                   <ScopeBuilder
                     catalog={catalog}
                     scope={scope}
@@ -187,7 +187,7 @@ export default function App() {
                     onSelectPace={handleSelectPace}
                   />
                 </div>
-                <div className="lg:col-span-5 xl:col-span-4">
+                <div>
                   <EstimatePanel
                     estimate={estimate}
                     loading={estimating}
