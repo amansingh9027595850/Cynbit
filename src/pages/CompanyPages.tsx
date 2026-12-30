@@ -12,6 +12,7 @@ import {
   Target,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { FloatingTelemetryVisual } from '../components/FloatingTelemetryVisual';
 import { AnimatedCounter, PageShell, Reveal } from '../components/MotionPrimitives';
 import type { ServicePillarId } from '../types';
 
@@ -20,19 +21,30 @@ export function StoryPage() {
     <PageShell>
       <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
         <div className="rounded-[28px] border border-[#E6EBEB] bg-white p-8 sm:p-12">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#E8F1F1] px-3.5 py-1.5 text-[12px] font-semibold text-[#0B555B]">
-            <Building2 className="h-3.5 w-3.5" />
-            <span>Our Story · Founded in Jaipur</span>
-          </span>
-          <h1 className="mt-6 max-w-3xl font-display text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#14191A] sm:text-[52px]">
-            Engineering systems built to{' '}
-            <em className="font-serif italic font-semibold text-[#0B555B]">endure</em>.
-          </h1>
-          <p className="mt-5 max-w-2xl text-[16px] leading-[1.7] text-[#5C6669]">
-            Headquartered at Pratap Nagar, Jaipur, Cynbit Technologies started with a simple
-            premise: bridge deep systems architecture with practical AI automation so growing teams
-            can ship faster without accumulating brittle technical debt.
-          </p>
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#E8F1F1] px-3.5 py-1.5 text-[12px] font-semibold text-[#0B555B]">
+                <Building2 className="h-3.5 w-3.5" />
+                <span>Our Story · Founded in Jaipur</span>
+              </span>
+              <h1 className="mt-6 font-display text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#14191A] sm:text-[52px]">
+                Engineering systems built to{' '}
+                <em className="font-serif italic font-semibold text-[#0B555B]">endure</em>.
+              </h1>
+              <p className="mt-5 max-w-2xl text-[16px] leading-[1.7] text-[#5C6669]">
+                Headquartered at Pratap Nagar, Jaipur, Cynbit Technologies started with a simple
+                premise: bridge deep systems architecture with practical AI automation so growing teams
+                can ship faster without accumulating brittle technical debt.
+              </p>
+            </div>
+            <div className="lg:col-span-5">
+              <FloatingTelemetryVisual
+                leftLabel="STATUS"
+                leftValue="100% Trust"
+                rightLabel="INTELLIGENCE"
+              />
+            </div>
+          </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
@@ -99,18 +111,27 @@ export function TeamPage() {
   return (
     <PageShell>
       <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#E8F1F1] px-3.5 py-1.5 text-[12px] font-semibold text-[#0B555B]">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Our Leadership</span>
-          </span>
-          <h1 className="mt-5 font-display text-[36px] font-extrabold tracking-[-0.03em] text-[#14191A] sm:text-[50px]">
-            Meet the <em className="font-serif italic font-semibold text-[#0B555B]">architects</em>.
-          </h1>
-          <p className="mt-3 text-[16px] leading-[1.65] text-[#5C6669]">
-            Builders, reviewers, and mentors committed to shipping clean code and measurable
-            outcomes for global partners.
-          </p>
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#E8F1F1] px-3.5 py-1.5 text-[12px] font-semibold text-[#0B555B]">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>Our Leadership</span>
+            </span>
+            <h1 className="mt-5 font-display text-[36px] font-extrabold tracking-[-0.03em] text-[#14191A] sm:text-[50px]">
+              Meet the <em className="font-serif italic font-semibold text-[#0B555B]">architects</em>.
+            </h1>
+            <p className="mt-3 max-w-xl text-[16px] leading-[1.65] text-[#5C6669]">
+              Builders, reviewers, and mentors committed to shipping clean code and measurable
+              outcomes for global partners.
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <FloatingTelemetryVisual
+              leftLabel="DELIVERY"
+              leftValue="98% Retention"
+              rightLabel="ENGINEERING"
+            />
+          </div>
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">

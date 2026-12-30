@@ -1,6 +1,7 @@
 import { BookOpen, CheckCircle2, Loader2, Mail } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { api } from '../lib/api';
+import { FloatingTelemetryVisual } from '../components/FloatingTelemetryVisual';
 import { PageShell, Reveal } from '../components/MotionPrimitives';
 
 const ARTICLES = [
@@ -50,15 +51,25 @@ export function BlogPage() {
   return (
     <PageShell>
       <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#E8F1F1] px-3.5 py-1.5 text-[12px] font-semibold text-[#0B555B]">
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>The Architect&rsquo;s Digest</span>
-          </span>
-          <h1 className="mt-5 font-display text-[36px] font-extrabold tracking-[-0.03em] text-[#14191A] sm:text-[50px]">
-            Technical <em className="font-serif italic font-semibold text-[#0B555B]">insights</em>{' '}
-            &amp; notes.
-          </h1>
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#E8F1F1] px-3.5 py-1.5 text-[12px] font-semibold text-[#0B555B]">
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>The Architect&rsquo;s Digest</span>
+            </span>
+            <h1 className="mt-5 font-display text-[36px] font-extrabold tracking-[-0.03em] text-[#14191A] sm:text-[50px]">
+              Technical <em className="font-serif italic font-semibold text-[#0B555B]">insights</em>{' '}
+              &amp; notes.
+            </h1>
+          </div>
+          <div className="lg:col-span-5">
+            <FloatingTelemetryVisual
+              leftLabel="READERS"
+              leftValue="25k+ Active"
+              rightLabel="STRATEGY"
+              accent="gold"
+            />
+          </div>
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
