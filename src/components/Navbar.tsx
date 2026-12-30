@@ -38,8 +38,8 @@ const COMPANY_ITEMS: DropdownItem[] = [
 ];
 
 const EXPERTISE_ITEMS: DropdownItem[] = [
+  { to: '/expertise', label: 'Services Hub', desc: 'Tailored tech solutions.', icon: Sparkles },
   { to: '/scope', label: 'Scope Builder', desc: 'Live USD/INR blueprint estimator.', icon: Layers },
-  { to: '/expertise', label: 'Domains & SaaS', desc: 'AI agents, web, cloud & SEO.', icon: Sparkles },
   { to: '/triage', label: 'Engineering Triage', desc: 'Internal lead review board.', icon: ClipboardList },
 ];
 
