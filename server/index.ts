@@ -335,17 +335,35 @@ app.get('/{*splat}', (req, res, next) => {
   });
 });
 
-async function startServer() {
-  const connected = await connectDatabase();
-  if (connected) {
-    await seedBlueprintsIfEmpty().catch((err) => {
-      console.error('[DB] Seed warning:', err instanceof Error ? err.message : err);
-    });
+let dbInitPromise: Promise<void> | null = null;
+export function ensureInitialized(): Promise<void> {
+  if (!dbInitPromise) {
+    dbInitPromise = (async () => {
+      const connected = await connectDatabase();
+      if (connected) {
+        await seedBlueprintsIfEmpty().catch((err) => {
+          console.error('[DB] Seed warning:', err instanceof Error ? err.message : err);
+        });
+      }
+    })();
   }
-
-  app.listen(PORT, () => {
-    console.log(`Cynbit Blueprint Engine API listening on http://localhost:${PORT}`);
-  });
+  return dbInitPromise;
 }
 
-void startServer();
+// Ensure MongoDB connects cleanly on serverless cold starts
+app.use(async (req, _res, next) => {
+  if (req.path.startsWith('/api/')) {
+    await ensureInitialized();
+  }
+  next();
+});
+
+export { app };
+
+if (process.env.VERCEL !== '1') {
+  void ensureInitialized().then(() => {
+    app.listen(PORT, () => {
+      console.log(`Cynbit Blueprint Engine API listening on http://localhost:${PORT}`);
+    });
+  });
+}
