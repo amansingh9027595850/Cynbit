@@ -337,6 +337,9 @@ app.get('/{*splat}', (req, res, next) => {
 
 let dbInitPromise: Promise<void> | null = null;
 export function ensureInitialized(): Promise<void> {
+  if (getDatabaseStatus().connected) {
+    return Promise.resolve();
+  }
   if (!dbInitPromise) {
     dbInitPromise = (async () => {
       const connected = await connectDatabase();
@@ -344,6 +347,9 @@ export function ensureInitialized(): Promise<void> {
         await seedBlueprintsIfEmpty().catch((err) => {
           console.error('[DB] Seed warning:', err instanceof Error ? err.message : err);
         });
+      } else {
+        // Allow retry on next request instead of caching a failed promise forever
+        dbInitPromise = null;
       }
     })();
   }
